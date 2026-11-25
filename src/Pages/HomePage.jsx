@@ -52,7 +52,7 @@ export default function HomePage() {
             btnCustomStyles='bg-bg-primary px-5.5 py-3.25'
             btnTextCustomStyles='font-publicSans font-semibold text-xs text-font-quaternary'
           />
-          <Link to={"/live-feed"}>
+          <Link to={"/track"}>
             <Button
               btnText='Track a case'
               variant='button-basic'
