@@ -83,6 +83,18 @@ export default function Navbar() {
             }>
             How it works
           </NavLink>
+          {reduxuserLoginState.loggedIn.email &&
+            reduxuserLoginState.loggedIn.role === "Citizen" && (
+              <NavLink
+                to={"/profile"}
+                className={({ isActive }) =>
+                  isActive
+                    ? "font-semibold text-font-quaternary bg-bg-primary rounded-full px-3 py-2.5"
+                    : "font-medium text-font-secondary px-3 py-2.5 hover:underline hover:decoration-wavy"
+                }>
+                My Reports
+              </NavLink>
+            )}
         </div>
         <div className='flex items-center gap-2'>
           {reduxuserLoginState.loggedIn.email &&

@@ -30,6 +30,7 @@ import reduxStore, { persistor } from "./redux/store";
 import { PersistGate } from "redux-persist/integration/react";
 import CitizenProtectedRoute from "./layouts/CitizenProtectedRoute";
 import AdminProtectedRoute from "./layouts/AdminProtectedRoute";
+import ProfileAccountLayout from "./layouts/ProfileAccountLayout";
 
 const router = createBrowserRouter([
   {
@@ -69,44 +70,38 @@ const router = createBrowserRouter([
     ),
   },
   {
-    path: "/profile/my-report",
+    path: "/profile",
     element: (
       <CitizenProtectedRoute>
-        <MyReportPage />
+        <ProfileAccountLayout />
       </CitizenProtectedRoute>
     ),
-  },
-  {
-    path: "/profile/update-profile",
-    element: (
-      <CitizenProtectedRoute>
-        <UpdateProfilePage />
-      </CitizenProtectedRoute>
-    ),
-  },
-  {
-    path: "/profile/notification-preference",
-    element: (
-      <CitizenProtectedRoute>
-        <NotificationPreferencePage />,
-      </CitizenProtectedRoute>
-    ),
-  },
-  {
-    path: "/profile/privacy-data",
-    element: (
-      <CitizenProtectedRoute>
-        <PrivacyDataPage />
-      </CitizenProtectedRoute>
-    ),
-  },
-  {
-    path: "/profile/security",
-    element: (
-      <CitizenProtectedRoute>
-        <SecurityPage />
-      </CitizenProtectedRoute>
-    ),
+    children: [
+      {
+        index: true,
+        element: <Navigate to={"/profile/my-report"} />,
+      },
+      {
+        path: "my-report",
+        element: <MyReportPage />,
+      },
+      {
+        path: "edit-profile",
+        element: <UpdateProfilePage />,
+      },
+      {
+        path: "notifications-preference",
+        element: <NotificationPreferencePage />,
+      },
+      {
+        path: "privacy-data",
+        element: <PrivacyDataPage />,
+      },
+      {
+        path: "security",
+        element: <SecurityPage />,
+      },
+    ],
   },
   {
     path: "/add-report",
