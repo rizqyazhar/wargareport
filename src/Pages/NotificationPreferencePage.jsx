@@ -1,94 +1,76 @@
-import MainLayout from "../layouts/MainLayout";
-import { Link } from "react-router";
-
 export default function NotificationPreferencePage() {
   return (
-    <MainLayout>
-      <section class='hero-section-two'>
-        <div class='hero-text-box-two'>
-          <span class='eyebrow-heading'>Citizen Management</span>
-          <h1 class='title'>Account & Case History</h1>
+    <section className='grid grid-cols-1 lg:grid-cols-12 justify-center gap-8'>
+      <form className='lg:col-start-1 lg:col-end-8 px-6 lg:px-8 py-5 lg:py-6.5 flex flex-col gap-5 rounded-[20px] border border-border-primary bg-bg-tertiary'>
+        <div className='form-header'>
+          <h2 className='title text-lg'>Dispatch Notification Preferences</h2>
+          <p className='description text-xs'>
+            Control when municipal bureaus may send automated status alerts.
+          </p>
         </div>
-      </section>
-      <section className='filter-chips'>
-        <Link to={"/profile/my-report"} className='capsul radius-20'>
-          <span>My complaints</span>
-        </Link>
-        <Link to={"/profile/update-profile"} className='capsul radius-20'>
-          <span>Profile</span>
-        </Link>
-        <Link
-          to={"/profile/notification-preference"}
-          className='capsul radius-20 active-state'>
-          <span>Notifications</span>
-        </Link>
-        <Link to={"/profile/privacy-data"} className='capsul radius-20'>
-          <span>Privacy & data</span>
-        </Link>
-        <Link to={"/profile/security"} className='capsul radius-20'>
-          <span>Security</span>
-        </Link>
-      </section>
-      <section class='side-grow'>
-        <form class='form'>
-          <div class='form-header'>
-            <h2 class='title'>Dispatch Notification Preferences</h2>
-            <p class='description'>
-              Control when municipal bureaus may send automated status alerts.
-            </p>
-          </div>
-          <div class='checkbox-box'>
-            <label for='email-status-transitions'>
-              <input
-                type='checkbox'
-                name='email-status-transitions'
-                id='email-status-transitions'
-                class='email-status-transitions'
-              />
-              <span>
-                <span>Email Status Transitions</span>
-                <span>
-                  Receive an email whenever an inspector triages, assigns, or
-                  resolves your case.
-                </span>
+        <div className='flex flex-col gap-4'>
+          <label
+            htmlFor='email-status-transitions'
+            className='flex items-start gap-3.25'>
+            <input
+              type='checkbox'
+              name='email-status-transitions'
+              id='email-status-transitions'
+              className='email-status-transitions'
+            />
+            <span className='flex flex-col justify-start'>
+              <span className='font-publicSans font-semibold text-xs text-font-primary'>
+                Email Status Transitions
               </span>
-            </label>
-            <label for='urgent-sms-alerts'>
-              <input
-                type='checkbox'
-                name='urgent-sms-alerts'
-                id='urgent-sms-alerts'
-                class='urgent-sms-alerts'
-              />
-              <span>
-                <span>Urgent SMS Alerts</span>
-                <span>
-                  Receive text messages when emergency crews need physical gate
-                  access.
-                </span>
+              <span className='text-font-tertiary font-publicSans font-normal text-[11px]'>
+                Receive an email whenever an inspector triages, assigns, or
+                resolves your case.
               </span>
-            </label>
-            <label for='weekly-ward-resolution-digest'>
-              <input
-                type='checkbox'
-                name='weekly-ward-resolution-digest'
-                id='weekly-ward-resolution-digest'
-                class='weekly-ward-resolution-digest'
-              />
-              <span>
-                <span>Weekly Ward Resolution Digest</span>
-                <span>
-                  Summary of all public infrastructure projects completed in
-                  your postal code.
-                </span>
+            </span>
+          </label>
+          <label
+            htmlFor='urgent-sms-alerts'
+            className='flex items-start gap-3.25'>
+            <input
+              type='checkbox'
+              name='urgent-sms-alerts'
+              id='urgent-sms-alerts'
+              className='urgent-sms-alerts'
+            />
+            <span className='flex flex-col justify-start'>
+              <span className='font-publicSans font-semibold text-xs text-font-primary'>
+                Urgent SMS Alerts
               </span>
-            </label>
-          </div>
-          <button class='button button-primary w-fit'>
-            Update alert preferences
-          </button>
-        </form>
-      </section>
-    </MainLayout>
+              <span className='text-font-tertiary font-publicSans font-normal text-[11px]'>
+                Receive text messages when emergency crews need physical gate
+                access.
+              </span>
+            </span>
+          </label>
+          <label
+            htmlFor='weekly-ward-resolution-digest'
+            className='flex items-start gap-3.25'>
+            <input
+              type='checkbox'
+              name='weekly-ward-resolution-digest'
+              id='weekly-ward-resolution-digest'
+              className='weekly-ward-resolution-digest'
+            />
+            <span className='flex flex-col justify-start'>
+              <span className='font-publicSans font-semibold text-xs text-font-primary'>
+                Weekly Ward Resolution Digest
+              </span>
+              <span className='text-font-tertiary font-publicSans font-normal text-[11px]'>
+                Summary of all public infrastructure projects completed in your
+                postal code.
+              </span>
+            </span>
+          </label>
+        </div>
+        <button className='button button-primary w-fit'>
+          Update alert preferences
+        </button>
+      </form>
+    </section>
   );
 }
