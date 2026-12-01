@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import CategoryInput from "../components/CategoryInput";
-import { categoryInputContent } from "../lib/data";
+import { agencies, categoryInputContent } from "../lib/data";
 import { useNavigate, Link } from "react-router";
 import { FormContext } from "../contexts/FormContext";
 
@@ -17,7 +17,13 @@ export default function TopicReportPage() {
 
     if (!categoryValue) return;
 
-    setFormReport((prev) => ({ ...prev, problemCategory: categoryValue }));
+    const agency = agencies[categoryValue];
+
+    setFormReport((prev) => ({
+      ...prev,
+      problemCategory: categoryValue,
+      relevantOfficer: agency,
+    }));
     navigate("/add-report/location");
   };
 
