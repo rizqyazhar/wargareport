@@ -10,7 +10,10 @@ export default function ProofReportPage() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const proofFile = ["incident_capture_camera.jpg", "quick_site_clip.mp4"];
+    const proofFile = [
+      { src: "incident_capture_camera.jpg", alt: "incident_capture_camera" },
+      { src: "quick_site_clip.mp4", alt: "quick_site_clip" },
+    ];
 
     setFormReport((prev) => ({ ...prev, srcProofImg: proofFile }));
 
