@@ -1,6 +1,8 @@
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import registerReducer from "./slices/auth/register.slice.js";
-import loginReducer from "./slices/auth/login.slice";
+import loginReducer from "./slices/auth/login.slice.js";
+import reportsReducer from "./slices/report/report.slice.js";
+
 import {
   FLUSH,
   PAUSE,
@@ -39,9 +41,20 @@ const userLoginPersistedReducer = persistReducer(
   loginReducer,
 );
 
+const reportsPersistConfig = {
+  key: "reports",
+  storage,
+};
+
+const reportsPersistedReducer = persistReducer(
+  reportsPersistConfig,
+  reportsReducer,
+);
+
 const rootReducer = combineReducers({
   accounts: accountsPersistedReducer,
   userLogin: userLoginPersistedReducer,
+  reports: reportsPersistedReducer,
 });
 
 const store = configureStore({
