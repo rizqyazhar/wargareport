@@ -7,7 +7,10 @@ const reportsSlice = createSlice({
   initialState,
   reducers: {
     addReport: (prevState, { payload }) => {
-      return { ...prevState, reports: [...prevState.reports, payload] };
+      return {
+        ...prevState,
+        reports: [...prevState.reports, payload.formReport],
+      };
     },
   },
 });
