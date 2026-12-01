@@ -54,7 +54,7 @@ const router = createBrowserRouter([
     element: <DetailReportPage />,
   },
   {
-    path: "/report-receipt",
+    path: "/report-receipt/:reportCode",
     element: (
       <CitizenProtectedRoute>
         <ReportReceiptPage />

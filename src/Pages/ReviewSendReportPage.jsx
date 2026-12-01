@@ -65,15 +65,15 @@ export default function ReviewSendReportPage() {
       alertChannel,
     } = data;
 
-    const code = generateCode();
-    const newSlug = reportTitle.toLowerCase().split(" ").join("-");
+    const reportCode = generateCode();
+    const slug = reportTitle.toLowerCase().split(" ").join("-");
 
     setFormReport((prev) => ({
       ...prev,
       id: newId,
-      slug: newSlug,
+      slug,
       reportDate: createdAt,
-      reportCode: code,
+      reportCode,
       reportTitle,
       descriptionReport,
       anonymouslyPosted,
@@ -87,7 +87,7 @@ export default function ReviewSendReportPage() {
     }));
 
     reset();
-    navigate("/report-receipt");
+    navigate(`/report-receipt/${reportCode}`);
     return;
   };
 

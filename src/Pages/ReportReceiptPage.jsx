@@ -1,6 +1,16 @@
+import { useParams } from "react-router";
 import MainLayout from "../layouts/MainLayout";
+import { useSelector } from "react-redux";
 
 export default function ReportReceiptPage() {
+  const { reportCode } = useParams();
+
+  const reports = useSelector((state) => state.reports.reports);
+
+  const { reportTitle, relevantOfficer, address } = reports.find(
+    (report) => report.reportCode === reportCode,
+  );
+
   return (
     <MainLayout>
       <div className='grid grid-cols-1 lg:grid-cols-12 gap-8 justify-center lg:justify-start'>
@@ -17,24 +27,23 @@ export default function ReportReceiptPage() {
               Official Tracking Reference
             </span>
             <div>
-              <h1>CMP-2026-9472</h1>
+              <h1>{reportCode}</h1>
               <button>
                 <img src='/src/assets/icon/copy-icon.svg' alt='copy-icon' />
               </button>
             </div>
           </div>
           <div className='dashed-box'>
-            <h2>Pohon tumbang di depan Kebun Binatang samping Kampus ITB</h2>
+            <h2>{reportTitle}</h2>
             <p>
-              Dinas Pertamanan dan Hutan Kota · Jl. Tamansari depan Kebun
-              Binatang
+              {relevantOfficer} · {address}
             </p>
           </div>
           <ol className='receipt-guidance list-decimal'>
             <h3 className='tilte'>What happens next</h3>
             <li>
               Your report is awaiting evidence verification. Proposed bureau:
-              <span> Dinas Pertamanan dan Hutan Kota</span>
+              <span> {relevantOfficer}</span>
             </li>
             <li>
               A duty inspector will assess site urgency within the target
