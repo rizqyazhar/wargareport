@@ -19,21 +19,33 @@ const storage = {
   removeItem: (key) => Promise.resolve(window.localStorage.removeItem(key)),
 };
 
-const rootReducer = combineReducers({
-  accounts: registerReducer,
-  userLogin: loginReducer,
-});
-
-const persistConfig = {
-  key: "root",
+const accountsPersistConfig = {
+  key: "accounts",
   storage,
-  whitelist: ["accounts", "userLogin"],
 };
 
-const persistedReducer = persistReducer(persistConfig, rootReducer);
+const accountsPersistedReducer = persistReducer(
+  accountsPersistConfig,
+  registerReducer,
+);
+
+const userLoginPersistConfig = {
+  key: "userLogin",
+  storage,
+};
+
+const userLoginPersistedReducer = persistReducer(
+  userLoginPersistConfig,
+  loginReducer,
+);
+
+const rootReducer = combineReducers({
+  accounts: accountsPersistedReducer,
+  userLogin: userLoginPersistedReducer,
+});
 
 const store = configureStore({
-  reducer: persistedReducer,
+  reducer: rootReducer,
   middleware: (getDefaultMiddleware) => {
     return getDefaultMiddleware({
       serializableCheck: {
