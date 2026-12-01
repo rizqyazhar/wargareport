@@ -1,7 +1,15 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  loggedIn: { email: null, role: null },
+  loggedIn: {
+    email: null,
+    role: null,
+    password: null,
+    fullname: null,
+    contact: null,
+    notificationPreferences: null,
+    reports: null,
+  },
 };
 
 const loginSlice = createSlice({
@@ -15,6 +23,11 @@ const loginSlice = createSlice({
           ...prevState.loggedIn,
           email: payload.email,
           role: payload.role,
+          password: payload.password,
+          fullname: payload.fullname,
+          contact: payload.contact,
+          notificationPreferences: payload.notificationPreferences,
+          reports: payload.reports,
         },
       };
     },
@@ -25,6 +38,11 @@ const loginSlice = createSlice({
           ...prevState.loggedIn,
           email: null,
           role: null,
+          password: null,
+          fullname: null,
+          contact: null,
+          notificationPreferences: null,
+          reports: null,
         },
       };
     },

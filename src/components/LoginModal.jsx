@@ -48,30 +48,33 @@ export default function LoginModal(props) {
   const handleLoginForm = (data) => {
     if (!data) return window.alert("Login Failed");
 
-    const findAccount = reduxAccountsState.find(
-      (item) => item.email === data.email,
-    );
+    const {
+      email,
+      password,
+      role,
+      fullname,
+      contact,
+      notificationPreferences,
+      reports,
+    } = reduxAccountsState.find((item) => item.email === data.email);
 
-    const emailAccount = findAccount?.email;
-    const passwordAccount = findAccount?.password;
-    const roleAccount = findAccount?.role;
-
-    if (
-      emailAccount !== data.email ||
-      window.atob(passwordAccount) !== data.password
-    ) {
+    if (email !== data.email || window.atob(password) !== data.password) {
       return window.alert("Email or password is incorrect");
     }
 
     dispatch(
       addUserLogin({
-        email: emailAccount,
-        role: roleAccount,
+        email,
+        role,
+        fullname,
+        contact,
+        notificationPreferences,
+        reports,
       }),
     );
     window.alert("Login success");
 
-    if (roleAccount === "Admin") {
+    if (role === "Admin") {
       navigate("/admin/escalation-desk");
       return;
     } else {
