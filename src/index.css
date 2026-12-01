@@ -281,19 +281,19 @@ body {
 
 @utility icon-history-list {
   &:nth-child(1):before {
-    background-image: url(/src/assets/icon/profile-icon-green.svg);
+    background-image: url(/assets/icon/profile-icon-green.svg);
   }
 }
 
 @utility icon-history-list {
   &:nth-child(2):before {
-    background-image: url(/src/assets/icon/chip-icon-green.svg);
+    background-image: url(/assets/icon/chip-icon-green.svg);
   }
 }
 
 @utility icon-history-list {
   &:nth-child(3):before {
-    background-image: url(/src/assets/icon/accepted-icon-green.svg);
+    background-image: url(/assets/icon/accepted-icon-green.svg);
   }
 }
 
@@ -436,7 +436,7 @@ body {
   width: 28px;
   height: 28px;
   background-color: var(--color-bg-primary);
-  mask: url("/src/assets/icon/upload-icon.svg") no-repeat center;
+  mask: url("/assets/icon/upload-icon.svg") no-repeat center;
   mask-size: cover;
 }
 
@@ -456,7 +456,7 @@ body {
   width: 15px;
   height: 15px;
   background-color: var(--color-font-secondary);
-  mask: url("/src/assets/icon/camera-icon.svg") no-repeat center;
+  mask: url("/assets/icon/camera-icon.svg") no-repeat center;
   mask-size: cover;
 }
 
@@ -477,7 +477,7 @@ body {
   width: 15px;
   height: 15px;
   background-color: var(--color-font-secondary);
-  mask: url("/src/assets/icon/video-icon.svg") no-repeat center;
+  mask: url("/assets/icon/video-icon.svg") no-repeat center;
   mask-size: cover;
 }
 
@@ -553,7 +553,7 @@ body {
   width: 14px;
   height: 14px;
   background-color: var(--color-font-tertiary);
-  mask: url("/src/assets/icon/lock-icon.svg") no-repeat center;
+  mask: url("/assets/icon/lock-icon.svg") no-repeat center;
   mask-size: cover;
 }
 

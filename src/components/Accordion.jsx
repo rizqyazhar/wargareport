@@ -26,7 +26,7 @@ export default function Accordion(props) {
           className={`w-4 h-4 ${open ? "rotate-180 transition-all" : "rotate-0 transition-all"}`}>
           <img
             className='w-full h-full'
-            src='/src/assets/icon/chevron-down.svg'
+            src='/assets/icon/chevron-down.svg'
             alt='chevron-down-icon'
           />
         </div>

@@ -38,8 +38,8 @@ export default function TrackPage() {
               type='submit'
               btnText='Lookup report status'
               btnImg={[
-                "/src/assets/icon/search-icon-white.svg",
-                "/src/assets/icon/arrow-right-white.svg",
+                "/assets/icon/search-icon-white.svg",
+                "/assets/icon/arrow-right-white.svg",
               ]}
               btnAlt={["search-icon", "arrow-right"]}
               variant='button-two-icon'
@@ -64,7 +64,7 @@ export default function TrackPage() {
               <div class='w-5 h-5'>
                 <img
                   className='w-full h-full'
-                  src='/src/assets/icon/help-icon.svg'
+                  src='/assets/icon/help-icon.svg'
                   alt='help-icon'
                 />
               </div>

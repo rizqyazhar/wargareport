@@ -57,12 +57,12 @@ export default function FeedContentCard(props) {
       <div className='flex items-center gap-3 font-normal font-ibmPlexMono'>
         <button className='flex items-center gap-1 md:gap-1.75 text-[10px] md:text-xs rounded-full btn-like'>
           <span>
-            <img src='/src/assets/icon/like-icon.svg' alt='like-icon' />
+            <img src='/assets/icon/like-icon.svg' alt='like-icon' />
           </span>
           {numberOfUpVote}
         </button>
         <span className='flex items-center gap-1 text-[11px] text-font-secondary'>
-          <img src='/src/assets/icon/report-icon.svg' alt='report-icon' />
+          <img src='/assets/icon/report-icon.svg' alt='report-icon' />
           {numberOfProof} proof
         </span>
         <span className='text-font-tertiary text-[13px]'>{reportDate}</span>
@@ -72,7 +72,7 @@ export default function FeedContentCard(props) {
           Track
           <span className='proof-number'>
             <img
-              src='/src/assets/icon/arrow-right-icon-green.svg'
+              src='/assets/icon/arrow-right-icon-green.svg'
               alt='arrow-right-icon-green'
             />
           </span>

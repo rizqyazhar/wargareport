@@ -50,7 +50,7 @@ export default function Navbar() {
     <header className='w-full sticky top-0 z-10 flex justify-center bg-bg-tertiary border-b border-border-secondary'>
       <nav className='w-full px-7.5 md:px-10 lg:px-25 py-3 md:py-4 flex justify-between items-center'>
         <Link to={"/"} className='flex items-center gap-1 md:gap-1.5 lg:gap-2'>
-          <img src='/src/assets/icon/logo.svg' alt='warga-report-logo' />
+          <img src='/assets/icon/logo.svg' alt='warga-report-logo' />
           <span className='font-fraunces font-bold text-base lg:text-lg text-font-primary'>
             WargaReport
           </span>
@@ -159,7 +159,7 @@ export default function Navbar() {
               onClick={() => setOpenLoginModal((prev) => !prev)}
               type='click'
               btnText='Sign In'
-              btnImg={["/src/assets/icon/login-icon.svg"]}
+              btnImg={["/assets/icon/login-icon.svg"]}
               btnAlt={["login-icon"]}
               variant='button-one-icon'
               btnCustomStyles='bg-inherit'
@@ -170,7 +170,7 @@ export default function Navbar() {
             onClick={handleAddReportBtn}
             type='click'
             btnText='Report'
-            btnImg={["/src/assets/icon/plus-icon.svg"]}
+            btnImg={["/assets/icon/plus-icon.svg"]}
             btnAlt={["plus-icon"]}
             variant='button-one-icon'
             btnCustomStyles='bg-bg-primary'

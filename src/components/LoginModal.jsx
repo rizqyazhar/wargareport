@@ -143,7 +143,7 @@ export default function LoginModal(props) {
               <div className='w-full flex items-center gap-1.5 lg:gap-2.25 py-1.5 lg:py-2.75 px-3.5 rounded-xl border border-border-secondary overflow-hidden focus-within:border focus-within:border-font-secondary focus-within:shadow-[0px_0px_0px_2px_rgba(15,107,79,0.13)]'>
                 <div className='w-3.5 h-3.5'>
                   <img
-                    src='/src/assets/icon/mail-icon.svg'
+                    src='/assets/icon/mail-icon.svg'
                     alt='mail-icon'
                     className='w-full h-full'
                   />
@@ -170,7 +170,7 @@ export default function LoginModal(props) {
               <div className='w-full flex items-center gap-1.5 lg:gap-2.25 py-1.5 lg:py-2.75 px-3.5 rounded-xl border border-border-secondary overflow-hidden focus-within:border focus-within:border-font-secondary focus-within:shadow-[0px_0px_0px_2px_rgba(15,107,79,0.13)]'>
                 <div className='w-3.5 h-3.5'>
                   <img
-                    src='/src/assets/icon/lock-icon.svg'
+                    src='/assets/icon/lock-icon.svg'
                     alt='lock-icon'
                     className='w-full h-full'
                   />
@@ -192,8 +192,8 @@ export default function LoginModal(props) {
                     <img
                       src={
                         showPassword
-                          ? "/src/assets/icon/eye-off-icon.svg"
-                          : "/src/assets/icon/eye-on-icon.svg"
+                          ? "/assets/icon/eye-off-icon.svg"
+                          : "/assets/icon/eye-on-icon.svg"
                       }
                       alt={showPassword ? "eye-off" : "eye-on"}
                       className='w-full h-full'
@@ -208,7 +208,7 @@ export default function LoginModal(props) {
             <Button
               type='submit'
               btnText='Sign In'
-              btnImg={["/src/assets/icon/arrow-right-white.svg"]}
+              btnImg={["/assets/icon/arrow-right-white.svg"]}
               btnAlt={["arrow-right-icon"]}
               variant='button-one-icon'
               btnCustomStyles='w-full flex flex-row-reverse justify-center bg-bg-primary'

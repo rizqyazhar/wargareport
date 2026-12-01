@@ -38,7 +38,7 @@ export default function SmallReportCard(props) {
         </div>
         <p className='title text-sm w-full'>{titleReport}</p>
         <div className='flex items-center gap-1 font-publicSans flex-nowrap'>
-          <img src='/src/assets/icon/location-icon.svg' alt='location-icon' />
+          <img src='/assets/icon/location-icon.svg' alt='location-icon' />
           <p className='description text-xs text-font-tertiary truncate'>
             {address}
           </p>
@@ -46,7 +46,7 @@ export default function SmallReportCard(props) {
         <div className='h-fit flex justify-between mt-0.75'>
           <Button
             btnText={numberOfUpVote}
-            btnImg={["/src/assets/icon/like-icon.svg"]}
+            btnImg={["/assets/icon/like-icon.svg"]}
             btnAlt={["like-icon"]}
             variant='button-one-icon'
             btnCustomStyles='bg-inherit border border-border-secondary rounded-full'

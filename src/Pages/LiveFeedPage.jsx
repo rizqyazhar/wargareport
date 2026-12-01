@@ -36,7 +36,7 @@ export default function LiveFeedPage() {
                 className='w-full absolute opacity-0'
                 defaultChecked
               />
-              <img src='/src/assets/icon/list-icon.svg' alt='list-icon' />
+              <img src='/assets/icon/list-icon.svg' alt='list-icon' />
               Feed
             </label>
             <label
@@ -48,7 +48,7 @@ export default function LiveFeedPage() {
                 name='choice'
                 className='w-full absolute opacity-0'
               />
-              <img src='/src/assets/icon/map-icon.svg' alt='map-icon' />
+              <img src='/assets/icon/map-icon.svg' alt='map-icon' />
               Map
             </label>
           </div>

@@ -10,10 +10,7 @@ export default function NotificationPage() {
         </div>
         <div>
           <button className='button button-noborder-primary'>
-            <img
-              src='/src/assets/icon/checklist-icon.svg'
-              alt='checklist-icon'
-            />
+            <img src='/assets/icon/checklist-icon.svg' alt='checklist-icon' />
             Mark all as read
           </button>
         </div>
@@ -116,10 +113,7 @@ export default function NotificationPage() {
             </div>
             <div>
               <span className='tag submitted-tag'>
-                <img
-                  src='/src/assets/icon/time-icon.svg'
-                  alt='submitted-icon'
-                />
+                <img src='/assets/icon/time-icon.svg' alt='submitted-icon' />
                 Submitted
               </span>
             </div>
@@ -138,7 +132,7 @@ export default function NotificationPage() {
           <button className='button w-fit'>
             Open complaint tracking record
             <img
-              src='/src/assets/icon/arrow-right-white.svg'
+              src='/assets/icon/arrow-right-white.svg'
               alt='arrow-right-white'
             />
           </button>

@@ -17,7 +17,7 @@ export default function ReportReceiptPage() {
         <section className='receipt-card'>
           <div className='notes-receipt-box'>
             <span className='tag submitted-tag'>
-              <img src='/src/assets/icon/time-icon.svg' alt='submitted-icon' />
+              <img src='/assets/icon/time-icon.svg' alt='submitted-icon' />
               Submitted
             </span>
             <span>Logged 04:41 PM</span>
@@ -29,7 +29,7 @@ export default function ReportReceiptPage() {
             <div>
               <h1>{reportCode}</h1>
               <button>
-                <img src='/src/assets/icon/copy-icon.svg' alt='copy-icon' />
+                <img src='/assets/icon/copy-icon.svg' alt='copy-icon' />
               </button>
             </div>
           </div>
@@ -58,15 +58,12 @@ export default function ReportReceiptPage() {
             <button className='button button-primary'>
               Track report status
               <img
-                src='/src/assets/icon/arrow-right-white.svg'
+                src='/assets/icon/arrow-right-white.svg'
                 alt='arrow-right-white'
               />
             </button>
             <button className='button button-secondary'>
-              <img
-                src='/src/assets/icon/print-icon.svg'
-                alt='arrow-right-white'
-              />
+              <img src='/assets/icon/print-icon.svg' alt='arrow-right-white' />
               Print receipt
             </button>
             <button className='button button-secondary'>Back to feed</button>

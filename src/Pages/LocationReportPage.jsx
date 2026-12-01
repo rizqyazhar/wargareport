@@ -181,7 +181,7 @@ export default function LocationReportPage() {
             Continue
             <span>
               <img
-                src='/src/assets/icon/arrow-right-white.svg'
+                src='/assets/icon/arrow-right-white.svg'
                 alt='arrow-right-white-icon'
               />
             </span>

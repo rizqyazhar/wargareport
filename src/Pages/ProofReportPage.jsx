@@ -95,7 +95,7 @@ export default function ProofReportPage() {
               <div className='evidence-img-box'>
                 <img
                   className='w-full h-full'
-                  src='/src/assets/img/incident-photo.png'
+                  src='/assets/img/incident-photo.png'
                   alt='incident-photo'
                 />
               </div>
@@ -118,7 +118,7 @@ export default function ProofReportPage() {
               <div className='evidence-img-box'>
                 <img
                   className='w-full h-full'
-                  src='/src/assets/img/bg-play-video.png'
+                  src='/assets/img/bg-play-video.png'
                   alt='incident-photo'
                 />
               </div>
@@ -149,7 +149,7 @@ export default function ProofReportPage() {
             Continue
             <span>
               <img
-                src='/src/assets/icon/arrow-right-white.svg'
+                src='/assets/icon/arrow-right-white.svg'
                 alt='arrow-right-white-icon'
               />
             </span>

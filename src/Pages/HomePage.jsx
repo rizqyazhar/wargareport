@@ -44,8 +44,8 @@ export default function HomePage() {
             type='button'
             btnText='Snap a report'
             btnImg={[
-              "/src/assets/icon/camera-icon.svg",
-              "/src/assets/icon/arrow-right-white.svg",
+              "/assets/icon/camera-icon.svg",
+              "/assets/icon/arrow-right-white.svg",
             ]}
             btnAlt={["camera-icon", "arrow-right-icon"]}
             variant='button-two-icon'

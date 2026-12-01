@@ -41,10 +41,7 @@ export default function MyReportPage() {
               </td>
               <td>
                 <span className='tag submitted-tag'>
-                  <img
-                    src='/src/assets/icon/time-icon.svg'
-                    alt='submitted-icon'
-                  />
+                  <img src='/assets/icon/time-icon.svg' alt='submitted-icon' />
                   Submitted
                 </span>
               </td>
@@ -79,10 +76,7 @@ export default function MyReportPage() {
               </td>
               <td>
                 <span className='tag inreview-tag'>
-                  <img
-                    src='/src/assets/icon/search-icon.svg'
-                    alt='inreview-icon'
-                  />
+                  <img src='/assets/icon/search-icon.svg' alt='inreview-icon' />
                   In review
                 </span>
               </td>

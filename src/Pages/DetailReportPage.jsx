@@ -22,10 +22,7 @@ export default function DetailReportPage() {
           to={"/live-feed"}
           className='text-bg-primary text-[13px] flex items-center gap-1.75'>
           <span>
-            <img
-              src='/src/assets/icon/arrow-left-icon.svg'
-              alt='arrow-left-icon'
-            />
+            <img src='/assets/icon/arrow-left-icon.svg' alt='arrow-left-icon' />
           </span>
           Back to Live Feed
         </Link>
@@ -33,7 +30,7 @@ export default function DetailReportPage() {
           <span className='w-2.75 h-2.75'>
             <img
               className='w-full h-full'
-              src='/src/assets/icon/share-icon.svg'
+              src='/assets/icon/share-icon.svg'
               alt='upload-icon'
             />
           </span>
@@ -46,22 +43,19 @@ export default function DetailReportPage() {
             <div className='flex justify-between items-center'>
               <div className='flex flex-col lg:flex-row items-start gap-1.75 lg:items-center'>
                 <span className='tag inreview-tag'>
-                  <img
-                    src='/src/assets/icon/search-icon.svg'
-                    alt='inreview-icon'
-                  />
+                  <img src='/assets/icon/search-icon.svg' alt='inreview-icon' />
                   In review
                 </span>
                 <span className='flex justify-center gap-1.75 font-ibmPlexMono text-font-secondary text-xs font-normal'>
                   <span className='flex items-center'>
-                    <img src='/src/assets/icon/time-icon.svg' alt='time-icon' />
+                    <img src='/assets/icon/time-icon.svg' alt='time-icon' />
                   </span>
                   18h 59m left
                 </span>
               </div>
               <button className='w-fit h-fit flex items-center gap-1 py-2 px-3 border border-border-secondary bg-bg-tertiary font-ibmPlexMono text-font-secondary text-[11px] font-normal rounded-full'>
                 <span>
-                  <img src='/src/assets/icon/like-icon.svg' alt='like-icon' />
+                  <img src='/assets/icon/like-icon.svg' alt='like-icon' />
                 </span>
                 <span className='font-publicSans font-semibold text-font-secondary text-xs'>
                   Upvote
@@ -152,7 +146,7 @@ export default function DetailReportPage() {
                 <div className='w-full h-[60%] md:h-[70%] bg-cover bg-center'>
                   <img
                     className='w-full h-full'
-                    src='/src/assets/img/audio-clip-bg.png'
+                    src='/assets/img/audio-clip-bg.png'
                     alt='incident-photo'
                   />
                 </div>
@@ -188,7 +182,7 @@ export default function DetailReportPage() {
                   </p>
                   <span className='tag submitted-tag'>
                     <img
-                      src='/src/assets/icon/time-icon.svg'
+                      src='/assets/icon/time-icon.svg'
                       alt='submitted-icon'
                     />
                     Submitted
@@ -217,7 +211,7 @@ export default function DetailReportPage() {
                   </p>
                   <span className='tag received-tag'>
                     <img
-                      src='/src/assets/icon/received-icon.svg'
+                      src='/assets/icon/received-icon.svg'
                       alt='received-icon'
                     />
                     Received
@@ -246,7 +240,7 @@ export default function DetailReportPage() {
                   </p>
                   <span className='tag inreview-tag'>
                     <img
-                      src='/src/assets/icon/search-icon.svg'
+                      src='/assets/icon/search-icon.svg'
                       alt='inreview-icon'
                     />
                     In review
@@ -302,7 +296,7 @@ export default function DetailReportPage() {
               <p className='flex items-start gap-1.25 leading-none'>
                 <span>
                   <img
-                    src='/src/assets/icon/location-icon.svg'
+                    src='/assets/icon/location-icon.svg'
                     alt='location-icon'
                   />
                 </span>

@@ -147,10 +147,7 @@ export default function HelpPage() {
             <div className='flex flex-col gap-2.5'>
               <div className='flex items-center gap-2.5'>
                 <span className='tag submitted-tag'>
-                  <img
-                    src='/src/assets/icon/time-icon.svg'
-                    alt='submitted-icon'
-                  />
+                  <img src='/assets/icon/time-icon.svg' alt='submitted-icon' />
                   Submitted
                 </span>
                 <p className='flex-1 font-normal text-xs font-publicSans text-font-secondary'>
@@ -160,7 +157,7 @@ export default function HelpPage() {
               <div className='flex items-center gap-2.5'>
                 <span className='tag received-tag'>
                   <img
-                    src='/src/assets/icon/received-icon.svg'
+                    src='/assets/icon/received-icon.svg'
                     alt='received-icon'
                   />
                   Received
@@ -171,10 +168,7 @@ export default function HelpPage() {
               </div>
               <div className='flex items-center gap-2.5'>
                 <span className='tag inreview-tag'>
-                  <img
-                    src='/src/assets/icon/search-icon.svg'
-                    alt='inreview-icon'
-                  />
+                  <img src='/assets/icon/search-icon.svg' alt='inreview-icon' />
                   In review
                 </span>
                 <p className='flex-1 font-normal text-xs font-publicSans text-font-secondary'>
@@ -184,7 +178,7 @@ export default function HelpPage() {
               <div className='flex items-center gap-2.5'>
                 <span className='tag assigned-tag'>
                   <img
-                    src='/src/assets/icon/asigned-icon.svg'
+                    src='/assets/icon/asigned-icon.svg'
                     alt='assigned-icon'
                   />
                   Assigned
@@ -195,10 +189,7 @@ export default function HelpPage() {
               </div>
               <div className='flex items-center gap-2.5'>
                 <span className='tag awaiting-tag'>
-                  <img
-                    src='/src/assets/icon/alert-icon.svg'
-                    alt='awaiting-icon'
-                  />
+                  <img src='/assets/icon/alert-icon.svg' alt='awaiting-icon' />
                   Awaiting your info
                 </span>
                 <p className='flex-1 font-normal text-xs font-publicSans text-font-secondary'>
@@ -207,10 +198,7 @@ export default function HelpPage() {
               </div>
               <div className='flex items-center gap-2.5'>
                 <span className='tag resolved-tag'>
-                  <img
-                    src='/src/assets/icon/check-icon.svg'
-                    alt='resolved-icon'
-                  />
+                  <img src='/assets/icon/check-icon.svg' alt='resolved-icon' />
                   Resolved
                 </span>
                 <p className='flex-1 font-normal text-xs font-publicSans text-font-secondary'>
@@ -219,10 +207,7 @@ export default function HelpPage() {
               </div>
               <div className='flex items-center gap-2.5'>
                 <span className='tag closed-tag'>
-                  <img
-                    src='/src/assets/icon/archieve-icon.svg'
-                    alt='closed-icon'
-                  />
+                  <img src='/assets/icon/archieve-icon.svg' alt='closed-icon' />
                   Closed
                 </span>
                 <p className='flex-1 font-normal text-xs font-publicSans text-font-secondary'>
@@ -234,7 +219,7 @@ export default function HelpPage() {
           <div className='flex flex-col gap-3 p-5.25 rounded-2xl bg-bg-warning border border-border-warning'>
             <div className='font-publicSans flex items-center gap-1.75 text-[13px] font-semibold text-font-warning'>
               <div>
-                <img src='/src/assets/icon/call-icon.svg' alt='call-icon' />
+                <img src='/assets/icon/call-icon.svg' alt='call-icon' />
               </div>
               <p>Is this an acute life-safety emergency?</p>
             </div>
