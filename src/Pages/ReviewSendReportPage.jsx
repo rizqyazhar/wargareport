@@ -2,8 +2,11 @@ import { Link, useNavigate } from "react-router";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { useForm } from "react-hook-form";
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useId } from "react";
 import { FormContext } from "../contexts/FormContext";
+import generateCode from "../lib/generateCode";
+import { useDispatch, useSelector } from "react-redux";
+import { addReport } from "../redux/slices/report/report.slice.js";
 
 const schema = yup.object({
   reportTitle: yup.string().required("Title harus diisi"),
@@ -13,10 +16,19 @@ const schema = yup.object({
   reporterEmail: yup.string().email().required("Email harus diisi"),
   reporterContact: yup.string(),
   alertChannel: yup.array(),
+  confirmPolicy: yup
+    .boolean()
+    .oneOf([true], "Please confirm on-site observation.")
+    .required("Please confirm on-site observation."),
 });
+
+const createdAt = Date.now();
 
 export default function ReviewSendReportPage() {
   const { formReport, setFormReport } = useContext(FormContext);
+
+  const userLoggedIn = useSelector((state) => state.userLogin);
+  const dispatch = useDispatch();
 
   const navigate = useNavigate();
 
@@ -24,6 +36,7 @@ export default function ReviewSendReportPage() {
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors },
   } = useForm({
     defaultValues: {
@@ -34,9 +47,12 @@ export default function ReviewSendReportPage() {
       reporterEmail: "",
       reporterContact: "",
       alertChannel: [],
+      confirmPolicy: false,
     },
     resolver: yupResolver(schema),
   });
+
+  const newId = useId();
 
   const pushData = (data) => {
     const {
@@ -49,15 +65,25 @@ export default function ReviewSendReportPage() {
       alertChannel,
     } = data;
 
+    const code = generateCode();
+    const newSlug = reportTitle.toLowerCase().split(" ").join("-");
+
     setFormReport((prev) => ({
       ...prev,
+      id: newId,
+      slug: newSlug,
+      reportDate: createdAt,
+      reportCode: code,
       reportTitle,
       descriptionReport,
       anonymouslyPosted,
       reporterName,
       reporterEmail,
       reporterContact,
-      alertChannel,
+      alertChannel: {
+        sms: alertChannel.includes("sms"),
+        email: alertChannel.includes("email"),
+      },
     }));
 
     reset();
@@ -66,8 +92,20 @@ export default function ReviewSendReportPage() {
   };
 
   useEffect(() => {
-    console.log(formReport);
-  }, [formReport]);
+    dispatch(
+      addReport({
+        formReport,
+      }),
+    );
+  }, [formReport, dispatch]);
+
+  useEffect(() => {
+    if (userLoggedIn) {
+      setValue("reporterName", userLoggedIn.loggedIn.fullname);
+      setValue("reporterEmail", userLoggedIn.loggedIn.email);
+      setValue("reporterContact", userLoggedIn.loggedIn.contact);
+    }
+  }, [setValue, userLoggedIn]);
 
   return (
     <section className='col-start-1 col-end-13 lg:col-start-4 lg:col-end-13 flex flex-col gap-2.5 bg-bg-tertiary border border-border-primary rounded-2xl py-3.75 px-4.75 md:py-5.75 md:px-6.75 lg:py-7.75 lg:px-8.75 overflow-hidden'>
@@ -98,7 +136,6 @@ export default function ReviewSendReportPage() {
               className='w-full border-none outline-none font-normal text-[13px] bg-inherit text-font-primary font-publicSans'
               type='text'
               placeholder='Pohon tumbang di depan Kebun Binatang samping Kampus ITB'
-              required
             />
           </div>
           <p className='text-font-warning text-xs'>
@@ -121,7 +158,6 @@ export default function ReviewSendReportPage() {
             id='report-textarea-input'
             {...register("descriptionReport")}
             className='w-full h-22.5 px-2.75 py-3.5 resize-none border border-border-secondary rounded-2xl outline-none overflow-y-auto font-publicSans text-[13px] text-font-primary bg-inherit'
-            required
             placeholder='Pohon tumbang sekitar lokasi mengganggu mobilitas masyarakat yang melintas, mohon untuk diperhatikan'></textarea>
           <p className='text-font-warning text-xs'>
             {errors.descriptionReport?.message}
@@ -158,12 +194,12 @@ export default function ReviewSendReportPage() {
             </label>
             <div className='w-full flex items-center gap-2.25 py-2.75 px-3.5 rounded-xl border border-border-secondary overflow-hidden'>
               <input
+                readOnly
                 id='filername-input'
                 {...register("reporterName")}
-                className='w-full border-none outline-none font-normal text-[13px] bg-inherit text-font-primary font-publicSans'
+                className='w-full border-none outline-none font-normal text-[13px] bg-inherit text-font-primary font-publicSans capitalize cursor-not-allowed'
                 type='text'
                 placeholder='Fahrul Septiana'
-                required
               />
             </div>
             <p className='text-font-warning text-xs'>
@@ -180,12 +216,12 @@ export default function ReviewSendReportPage() {
             </label>
             <div className='w-full flex items-center gap-2.25 py-2.75 px-3.5 rounded-xl border border-border-secondary overflow-hidden'>
               <input
+                readOnly
                 id='email-input'
                 {...register("reporterEmail")}
-                className='w-full border-none outline-none font-normal text-[13px] bg-inherit text-font-primary font-publicSans'
+                className='w-full border-none outline-none font-normal text-[13px] bg-inherit text-font-primary font-publicSans cursor-not-allowed'
                 type='email'
                 placeholder='fahrul@wargareport.id'
-                required
               />
             </div>
             <p className='text-font-warning text-xs'>
@@ -202,9 +238,10 @@ export default function ReviewSendReportPage() {
             </label>
             <div className='w-full flex items-center gap-2.25 py-2.75 px-3.5 rounded-xl border border-border-secondary overflow-hidden'>
               <input
+                readOnly
                 id='contact-input'
                 {...register("reporterContact")}
-                className='w-full border-none outline-none font-normal text-[13px] bg-inherit text-font-primary font-publicSans'
+                className='w-full border-none outline-none font-normal text-[13px] bg-inherit text-font-primary font-publicSans cursor-not-allowed'
                 type='text'
                 placeholder='+62 812-9842-1054'
               />
@@ -242,12 +279,23 @@ export default function ReviewSendReportPage() {
             </div>
           </div>
         </div>
-        <div className='confirm-policy-box'>
-          <input type='checkbox' name='confirm-policy' id='confirm-policy' />
-          <label htmlFor='confirm-policy' className='confirm-policy-label'>
-            I confirm this incident was authentically observed on-site under Law
-            No. 25/2009.
-          </label>
+        <div className='flex flex-col'>
+          <div className='flex items-center gap-2'>
+            <input
+              type='checkbox'
+              {...register("confirmPolicy")}
+              id='confirm-policy'
+            />
+            <label
+              htmlFor='confirm-policy'
+              className='font-publicSans text-[13px] text-font-secondary'>
+              I confirm this incident was authentically observed on-site under
+              Law No. 25/2009.
+            </label>
+          </div>
+          <p className='text-font-warning text-xs'>
+            {errors.confirmPolicy?.message}
+          </p>
         </div>
         <div className='flex justify-between items-center pt-5 text-[13px] font-semibold border-t border-border-primary font-publicSans'>
           <Link to={"/add-report/topic"} className='text-bg-primary'>
