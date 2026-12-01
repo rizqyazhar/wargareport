@@ -88,3 +88,13 @@ export const categoryInputContent = [
     iconName: "building-icon",
   },
 ];
+
+export const agencies = {
+  "Roads & Transit": "Dinas Bina Marga DKI Jakarta (Roads & Sidewalks)",
+  "Water & Sewage": "Perumda PAM JAYA (Clean Drinking Water)",
+  "Street Lighting": "Dinas Perhubungan DKI Jakarta (PJU & Traffic)",
+  "Sanitation & Waste": "Dinas Lingkungan Hidup DKI Jakarta (Waste & Rivers)",
+  "Public Parks & Trees": "Dinas Pertamanan dan Hutan Kota DKI Jakarta",
+  "Noise & Disturbance": "Satpol PP Provinsi DKI Jakarta (Public Order)",
+  "Building & Zoning": "Dinas Cipta Karya, Tata Ruang & Pertanahan (Citata)",
+};
