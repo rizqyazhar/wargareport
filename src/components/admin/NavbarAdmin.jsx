@@ -6,7 +6,7 @@ import { userLogout } from "../../redux/slices/auth/login.slice";
 export default function NavbarAdmin() {
   const [adminLoggedIn, setAdminLoggedIn] = useState();
   const [openModalProfile, setOpenModalProfile] = useState(false);
-  const reduxAccountsState = useSelector((state) => state.accounts);
+  const reduxAccountsState = useSelector((state) => state.accounts.accounts);
 
   const reduxuserLoginState = useSelector((state) => state.userLogin);
 

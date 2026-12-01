@@ -15,7 +15,7 @@ export default function Navbar() {
 
   const dispatch = useDispatch();
   const reduxuserLoginState = useSelector((state) => state.userLogin);
-  const reduxAccountsState = useSelector((state) => state.accounts);
+  const reduxAccountsState = useSelector((state) => state.accounts.accounts);
 
   const userLoggedIn = reduxuserLoginState.loggedIn?.email;
 

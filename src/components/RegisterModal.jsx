@@ -20,7 +20,7 @@ const newId = Math.floor(Math.random() * Date.now());
 
 export default function RegisterModal(props) {
   const dispatch = useDispatch();
-  const reduxAccountsState = useSelector((state) => state.accounts);
+  const reduxAccountsState = useSelector((state) => state.accounts.accounts);
 
   const {
     register,

@@ -18,7 +18,7 @@ export default function LoginModal(props) {
 
   const navigate = useNavigate();
 
-  const reduxAccountsState = useSelector((state) => state.accounts);
+  const reduxAccountsState = useSelector((state) => state.accounts.accounts);
 
   const { setOpenLoginModal, setOpenRegisterModal } = props;
   const [showPassword, setShowPassword] = useState(false);
