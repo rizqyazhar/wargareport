@@ -142,7 +142,7 @@ body {
   width: 15px;
   height: 15px;
   background-color: var(--color-font-tertiary);
-  mask: url("./assets/icon/search-icon.svg") no-repeat center;
+  mask: url("/assets/icon/search-icon.svg") no-repeat center;
   mask-size: cover;
 }
 
@@ -150,7 +150,7 @@ body {
   width: 15px;
   height: 15px;
   background-color: var(--color-font-primary);
-  mask: url("./assets/icon/download-icon.svg") no-repeat center;
+  mask: url("/assets/icon/download-icon.svg") no-repeat center;
   mask-size: cover;
 }
 
@@ -158,7 +158,7 @@ body {
   width: 12px;
   height: 12px;
   background-color: var(--color-bg-primary);
-  mask: url("./assets/icon/location-icon.svg") no-repeat center;
+  mask: url("/assets/icon/location-icon.svg") no-repeat center;
   mask-size: cover;
 }
 
@@ -166,7 +166,7 @@ body {
   width: 14px;
   height: 14px;
   background-color: var(--color-bg-primary);
-  mask: url("./assets/icon/edit-icon.svg") no-repeat center;
+  mask: url("/assets/icon/edit-icon.svg") no-repeat center;
   mask-size: cover;
 }
 
@@ -174,7 +174,7 @@ body {
   width: 14px;
   height: 14px;
   background-color: var(--color-font-quaternary);
-  mask: url("./assets/icon/plus-icon.svg") no-repeat center;
+  mask: url("/assets/icon/plus-icon.svg") no-repeat center;
   mask-size: cover;
 }
 
@@ -182,7 +182,7 @@ body {
   width: 14px;
   height: 14px;
   background-color: var(--color-font-quaternary);
-  mask: url("./assets/icon/shield-icon.svg") no-repeat center;
+  mask: url("/assets/icon/shield-icon.svg") no-repeat center;
   mask-size: cover;
 }
 
@@ -190,7 +190,7 @@ body {
   width: 14px;
   height: 14px;
   background-color: var(--color-font-primary);
-  mask: url("./assets/icon/shield-icon.svg") no-repeat center;
+  mask: url("/assets/icon/shield-icon.svg") no-repeat center;
   mask-size: cover;
 }
 
@@ -198,7 +198,7 @@ body {
   width: 17px;
   height: 17px;
   background-color: var(--color-font-secondary);
-  mask: url("./assets/icon/notif-icon.svg") no-repeat center;
+  mask: url("/assets/icon/notif-icon.svg") no-repeat center;
   mask-size: cover;
 }
 
@@ -328,7 +328,7 @@ body {
   width: 16px;
   height: 16px;
   background-color: var(--color-font-tertiary);
-  mask: url("./assets/icon/chevron-down.svg") no-repeat center;
+  mask: url("/assets/icon/chevron-down.svg") no-repeat center;
   mask-size: cover;
 }
 
@@ -347,7 +347,7 @@ body {
   width: 14px;
   height: 14px;
   background-color: var(--color-font-tertiary);
-  mask: url("./assets/icon/profile-icon.svg") no-repeat center;
+  mask: url("/assets/icon/profile-icon.svg") no-repeat center;
   mask-size: cover;
 }
 
@@ -355,7 +355,7 @@ body {
   width: 14px;
   height: 14px;
   background-color: var(--color-font-warning);
-  mask: url("./assets/icon/logout-icon.svg") no-repeat center;
+  mask: url("/assets/icon/logout-icon.svg") no-repeat center;
   mask-size: cover;
 }
 
@@ -363,7 +363,7 @@ body {
   width: 14px;
   height: 14px;
   background-color: var(--color-bg-primary);
-  mask: url("./assets/icon/shield-icon.svg") no-repeat center;
+  mask: url("/assets/icon/shield-icon.svg") no-repeat center;
   mask-size: cover;
 }
 
@@ -371,7 +371,7 @@ body {
   width: 14px;
   height: 14px;
   background-color: var(--color-font-secondary);
-  mask: url("./assets/icon/road-icon.svg") no-repeat center;
+  mask: url("/assets/icon/road-icon.svg") no-repeat center;
   mask-size: cover;
 }
 
@@ -379,7 +379,7 @@ body {
   width: 14px;
   height: 14px;
   background-color: var(--color-font-secondary);
-  mask: url("./assets/icon/water-icon.svg") no-repeat center;
+  mask: url("/assets/icon/water-icon.svg") no-repeat center;
   mask-size: cover;
 }
 
@@ -387,7 +387,7 @@ body {
   width: 14px;
   height: 14px;
   background-color: var(--color-font-secondary);
-  mask: url("./assets/icon/sun-icon.svg") no-repeat center;
+  mask: url("/assets/icon/sun-icon.svg") no-repeat center;
   mask-size: cover;
 }
 
@@ -395,7 +395,7 @@ body {
   width: 14px;
   height: 14px;
   background-color: var(--color-font-secondary);
-  mask: url("./assets/icon/trash-icon.svg") no-repeat center;
+  mask: url("/assets/icon/trash-icon.svg") no-repeat center;
   mask-size: cover;
 }
 
@@ -403,7 +403,7 @@ body {
   width: 14px;
   height: 14px;
   background-color: var(--color-font-secondary);
-  mask: url("./assets/icon/trees-icon.svg") no-repeat center;
+  mask: url("/assets/icon/trees-icon.svg") no-repeat center;
   mask-size: cover;
 }
 
@@ -411,7 +411,7 @@ body {
   width: 14px;
   height: 14px;
   background-color: var(--color-font-secondary);
-  mask: url("./assets/icon/speaker-icon.svg") no-repeat center;
+  mask: url("/assets/icon/speaker-icon.svg") no-repeat center;
   mask-size: cover;
 }
 
@@ -419,7 +419,7 @@ body {
   width: 14px;
   height: 14px;
   background-color: var(--color-font-secondary);
-  mask: url("./assets/icon/building-icon.svg") no-repeat center;
+  mask: url("/assets/icon/building-icon.svg") no-repeat center;
   mask-size: cover;
 }
 
@@ -535,7 +535,7 @@ body {
   width: 15px;
   height: 15px;
   background-color: var(--color-font-secondary);
-  mask: url("./assets/icon/mic-icon.svg") no-repeat center;
+  mask: url("/assets/icon/mic-icon.svg") no-repeat center;
   mask-size: cover;
 }
 
