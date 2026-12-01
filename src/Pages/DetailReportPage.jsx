@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router";
+import { Link, useParams, ScrollRestoration } from "react-router";
 import MainLayout from "../layouts/MainLayout";
 import { useEffect, useState } from "react";
 
@@ -16,6 +16,7 @@ export default function DetailReportPage() {
 
   return (
     <MainLayout>
+      <ScrollRestoration />
       <div className='w-full flex items-center justify-between font-semibold font-publicSans'>
         <Link
           to={"/live-feed"}

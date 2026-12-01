@@ -1,11 +1,8 @@
 import { Outlet, NavLink, Link } from "react-router";
 import MainLayout from "./MainLayout";
-import { FormContext } from "../contexts/FormContext";
-import { useState } from "react";
+import FormContextProvider from "../contexts/FormContextProvider.jsx";
 
 export default function AddReportLayout() {
-  const [formReport, setFormReport] = useState({});
-
   return (
     <MainLayout>
       <div className='grid grid-cols-1 lg:grid-cols-12 gap-8 justify-center lg:justify-start'>
@@ -76,9 +73,9 @@ export default function AddReportLayout() {
             Cancel and return to feed
           </Link>
         </aside>
-        <FormContext.Provider value={[formReport, setFormReport]}>
+        <FormContextProvider>
           <Outlet />
-        </FormContext.Provider>
+        </FormContextProvider>
       </div>
     </MainLayout>
   );

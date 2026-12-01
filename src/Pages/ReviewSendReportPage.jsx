@@ -2,23 +2,21 @@ import { Link, useNavigate } from "react-router";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { useForm } from "react-hook-form";
+import { useContext, useEffect } from "react";
+import { FormContext } from "../contexts/FormContext";
 
 const schema = yup.object({
   reportTitle: yup.string().required("Title harus diisi"),
-  reportDetails: yup.string().required("Detail harus diisi"),
-  postAnonymously: yup.boolean(),
-  name: yup.string().when("postAnonymously", {
-    is: true,
-    then: (schema) => schema.notRequired(),
-    otherwise: (schema) => schema.required("Nama harus diisi"),
-  }),
-  email: yup.string().email().required("Email harus diisi"),
-  contact: yup.string(),
-  alertStatus: yup.array(),
+  descriptionReport: yup.string().required("Detail harus diisi"),
+  anonymouslyPosted: yup.boolean(),
+  reporterName: yup.string().required("Nama harus diisi"),
+  reporterEmail: yup.string().email().required("Email harus diisi"),
+  reporterContact: yup.string(),
+  alertChannel: yup.array(),
 });
 
 export default function ReviewSendReportPage() {
-  // const [formReport, setFormReport] = useContext(FormContext);
+  const { formReport, setFormReport } = useContext(FormContext);
 
   const navigate = useNavigate();
 
@@ -30,23 +28,46 @@ export default function ReviewSendReportPage() {
   } = useForm({
     defaultValues: {
       reportTitle: "",
-      reportDetails:
-        "Pohon tumbang sekitar lokasi mengganggu mobilitas masyarakat yang melintas, mohon untuk diperhatikan",
-      postAnonymously: false,
-      email: "",
-      contact: "",
-      alertStatus: [],
+      descriptionReport: "",
+      anonymouslyPosted: false,
+      reporterName: "",
+      reporterEmail: "",
+      reporterContact: "",
+      alertChannel: [],
     },
     resolver: yupResolver(schema),
   });
 
-  const pushData = () => {
-    // setFormReport((prev) => ({ ...prev, data }));
+  const pushData = (data) => {
+    const {
+      reportTitle,
+      descriptionReport,
+      anonymouslyPosted,
+      reporterName,
+      reporterEmail,
+      reporterContact,
+      alertChannel,
+    } = data;
+
+    setFormReport((prev) => ({
+      ...prev,
+      reportTitle,
+      descriptionReport,
+      anonymouslyPosted,
+      reporterName,
+      reporterEmail,
+      reporterContact,
+      alertChannel,
+    }));
 
     reset();
     navigate("/report-receipt");
     return;
   };
+
+  useEffect(() => {
+    console.log(formReport);
+  }, [formReport]);
 
   return (
     <section className='col-start-1 col-end-13 lg:col-start-4 lg:col-end-13 flex flex-col gap-2.5 bg-bg-tertiary border border-border-primary rounded-2xl py-3.75 px-4.75 md:py-5.75 md:px-6.75 lg:py-7.75 lg:px-8.75 overflow-hidden'>
@@ -98,12 +119,12 @@ export default function ReviewSendReportPage() {
           <textarea
             name='report-textarea-input'
             id='report-textarea-input'
-            {...register("reportDetails")}
+            {...register("descriptionReport")}
             className='w-full h-22.5 px-2.75 py-3.5 resize-none border border-border-secondary rounded-2xl outline-none overflow-y-auto font-publicSans text-[13px] text-font-primary bg-inherit'
             required
             placeholder='Pohon tumbang sekitar lokasi mengganggu mobilitas masyarakat yang melintas, mohon untuk diperhatikan'></textarea>
           <p className='text-font-warning text-xs'>
-            {errors.reportDetails?.message}
+            {errors.descriptionReport?.message}
           </p>
         </div>
         <div className='post-anonym-check-box'>
@@ -119,7 +140,7 @@ export default function ReviewSendReportPage() {
             </label>
             <input
               type='checkbox'
-              {...register("postAnonymously")}
+              {...register("anonymouslyPosted")}
               name='anonym-checkbox-input'
               id='anonym-checkbox-input'
               className='anonym-checkbox-input'
@@ -138,14 +159,16 @@ export default function ReviewSendReportPage() {
             <div className='w-full flex items-center gap-2.25 py-2.75 px-3.5 rounded-xl border border-border-secondary overflow-hidden'>
               <input
                 id='filername-input'
-                {...register("name")}
+                {...register("reporterName")}
                 className='w-full border-none outline-none font-normal text-[13px] bg-inherit text-font-primary font-publicSans'
                 type='text'
                 placeholder='Fahrul Septiana'
                 required
               />
             </div>
-            <p className='text-font-warning text-xs'>{errors.name?.message}</p>
+            <p className='text-font-warning text-xs'>
+              {errors.reporterName?.message}
+            </p>
           </div>
           <div className='flex flex-col gap-1.5'>
             <label
@@ -158,14 +181,16 @@ export default function ReviewSendReportPage() {
             <div className='w-full flex items-center gap-2.25 py-2.75 px-3.5 rounded-xl border border-border-secondary overflow-hidden'>
               <input
                 id='email-input'
-                {...register("email")}
+                {...register("reporterEmail")}
                 className='w-full border-none outline-none font-normal text-[13px] bg-inherit text-font-primary font-publicSans'
                 type='email'
                 placeholder='fahrul@wargareport.id'
                 required
               />
             </div>
-            <p className='text-font-warning text-xs'>{errors.email?.message}</p>
+            <p className='text-font-warning text-xs'>
+              {errors.reporterEmail?.message}
+            </p>
           </div>
           <div className='flex flex-col gap-1.5'>
             <label
@@ -178,7 +203,7 @@ export default function ReviewSendReportPage() {
             <div className='w-full flex items-center gap-2.25 py-2.75 px-3.5 rounded-xl border border-border-secondary overflow-hidden'>
               <input
                 id='contact-input'
-                {...register("contact")}
+                {...register("reporterContact")}
                 className='w-full border-none outline-none font-normal text-[13px] bg-inherit text-font-primary font-publicSans'
                 type='text'
                 placeholder='+62 812-9842-1054'
@@ -197,7 +222,7 @@ export default function ReviewSendReportPage() {
               <div className='flex items-center gap-2.5 text-xs text-font-secondary font-publicSans'>
                 <input
                   type='checkbox'
-                  {...register("alertStatus")}
+                  {...register("alertChannel")}
                   id='email-alert-status'
                   value='email'
                   className='checkbox-input-shape'
@@ -207,7 +232,7 @@ export default function ReviewSendReportPage() {
               <div className='flex items-center gap-2.5 text-xs text-font-secondary font-publicSans'>
                 <input
                   type='checkbox'
-                  {...register("alertStatus")}
+                  {...register("alertChannel")}
                   id='sms-alert-status'
                   value='sms'
                   className='checkbox-input-shape'
@@ -225,7 +250,7 @@ export default function ReviewSendReportPage() {
           </label>
         </div>
         <div className='flex justify-between items-center pt-5 text-[13px] font-semibold border-t border-border-primary font-publicSans'>
-          <Link to={"/add-report/proof"} className='text-bg-primary'>
+          <Link to={"/add-report/topic"} className='text-bg-primary'>
             Cancel
           </Link>
           <button

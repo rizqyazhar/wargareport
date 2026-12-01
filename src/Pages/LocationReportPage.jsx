@@ -1,9 +1,9 @@
 import { useState, useContext } from "react";
 import { FormContext } from "../contexts/FormContext";
-import { useNavigate } from "react-router";
+import { useNavigate, Link } from "react-router";
 
 export default function LocationReportPage() {
-  const [formReport, setFormReport] = useContext(FormContext);
+  const { setFormReport } = useContext(FormContext);
 
   const [addresInputValue, setAddressInputValue] = useState("");
 
@@ -19,11 +19,10 @@ export default function LocationReportPage() {
     const formData = new FormData(e.target);
 
     const addressValue = formData.get("address-input");
-    console.log(addressValue);
 
     if (!addressValue) return;
 
-    setFormReport((prev) => ({ ...prev, addressValue }));
+    setFormReport((prev) => ({ ...prev, address: addressValue }));
     navigate("/add-report/proof");
   };
 
@@ -169,9 +168,13 @@ export default function LocationReportPage() {
           </div>
         </div>
         <div className='flex justify-between items-center pt-5 text-[13px] font-semibold border-t border-border-primary font-publicSans'>
-          <button type='button' disabled className='text-bg-primary'>
+          <Link
+            to={"/add-report/topic"}
+            type='button'
+            disabled
+            className='text-bg-primary'>
             Cancel
-          </button>
+          </Link>
           <button
             type='submit'
             className='flex items-center gap-1.75 py-2.5 px-5 text-font-quaternary font-semibold bg-bg-primary rounded-full cursor-pointer hover:opacity-80'>

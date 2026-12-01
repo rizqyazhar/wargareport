@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router";
 import { FormContext } from "../contexts/FormContext";
 
 export default function ProofReportPage() {
-  const [formReport, setFormReport] = useContext(FormContext);
+  const { setFormReport } = useContext(FormContext);
 
   const navigate = useNavigate();
 
@@ -12,7 +12,7 @@ export default function ProofReportPage() {
 
     const proofFile = ["incident_capture_camera.jpg", "quick_site_clip.mp4"];
 
-    setFormReport((prev) => ({ ...prev, proofFile: proofFile }));
+    setFormReport((prev) => ({ ...prev, srcProofImg: proofFile }));
 
     navigate("/add-report/review-send");
   };
@@ -137,7 +137,7 @@ export default function ProofReportPage() {
           </div>
         </div>
         <div className='flex justify-between items-center pt-5 text-[13px] font-semibold border-t border-border-primary font-publicSans'>
-          <Link to={"/add-report/location"} className='text-bg-primary'>
+          <Link to={"/add-report/topic"} className='text-bg-primary'>
             Cancel
           </Link>
           <button

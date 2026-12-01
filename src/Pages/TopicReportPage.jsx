@@ -1,9 +1,13 @@
+import { useContext } from "react";
 import CategoryInput from "../components/CategoryInput";
 import { categoryInputContent } from "../lib/data";
-// import { useNavigate } from "react-router";
+import { useNavigate, Link } from "react-router";
+import { FormContext } from "../contexts/FormContext";
 
 export default function TopicReportPage() {
-  // const navigate = useNavigate();
+  const { setFormReport } = useContext(FormContext);
+
+  const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -13,8 +17,8 @@ export default function TopicReportPage() {
 
     if (!categoryValue) return;
 
-    // setFormReport((prev) => ({ ...prev, categoryValue }));
-    // navigate("/add-report/location");
+    setFormReport((prev) => ({ ...prev, problemCategory: categoryValue }));
+    navigate("/add-report/location");
   };
 
   return (
@@ -32,13 +36,19 @@ export default function TopicReportPage() {
       <form onSubmit={handleSubmit} className='flex flex-col gap-4 py-2.5'>
         <div className='grid grid-cols-2 gap-2.5'>
           {categoryInputContent.map((item, index) => {
-            return <CategoryInput item={item} key={index} />;
+            return (
+              <CategoryInput value={item.category} item={item} key={index} />
+            );
           })}
         </div>
         <div className='flex justify-between items-center pt-5 text-[13px] font-semibold border-t border-border-primary font-publicSans'>
-          <button type='button' disabled className='text-bg-primary'>
+          <Link
+            to={"/add-report/topic"}
+            type='button'
+            disabled
+            className='text-bg-primary'>
             Cancel
-          </button>
+          </Link>
           <button
             type='submit'
             className='flex items-center gap-1.75 py-2.5 px-5 text-font-quaternary font-semibold bg-bg-primary rounded-full cursor-pointer hover:opacity-80'>
