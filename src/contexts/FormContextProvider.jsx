@@ -5,12 +5,10 @@ export default function FormContextProvider(props) {
   const { children } = props;
 
   const initialState = {
+    id: "",
     slug: "",
     srcProofImg: [],
-    variantTag: "",
-    srcIconTag: "",
-    altIconTag: "",
-    textTag: "",
+    variantTag: "submitted-tag",
     reportCode: "",
     reportTitle: "",
     descriptionReport: "",
