@@ -39,14 +39,20 @@ export default function NavbarAdmin() {
           WargaReport
         </span>
       </Link>
+      <div className='hidden px-3.25 py-1.75 lg:flex items-center gap-1.5 justify-center rounded-full bg-bg-primary'>
+        <div className='white-shield-icon'></div>
+        <span className='hidden md:inline text-xs lg:text-sm font-publicSans font-semibold text-font-quaternary'>
+          Admin Console
+        </span>
+      </div>
       <div className='flex items-center gap-3'>
-        <div className='px-3.25 py-1.75 flex items-center gap-1.5 justify-center rounded-full bg-bg-primary'>
+        <div className='lg:hidden px-3.25 py-1.75 flex items-center gap-1.5 justify-center rounded-full bg-bg-primary'>
           <div className='white-shield-icon'></div>
-          <span className='text-xs lg:text-sm font-publicSans font-semibold text-font-quaternary'>
+          <span className='hidden md:inline text-xs lg:text-sm font-publicSans font-semibold text-font-quaternary'>
             Admin Console
           </span>
         </div>
-        <div className='relative flex items-center gap-1 lg:gap-3'>
+        <div className='relative flex items-center gap-2 lg:gap-3'>
           <Link to={"/admin/escalation-desk"} className='notif-icon-box'>
             <div className='notif-icon'></div>
           </Link>
