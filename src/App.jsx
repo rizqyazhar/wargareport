@@ -31,8 +31,13 @@ import { PersistGate } from "redux-persist/integration/react";
 import CitizenProtectedRoute from "./layouts/CitizenProtectedRoute";
 import AdminProtectedRoute from "./layouts/AdminProtectedRoute";
 import ProfileAccountLayout from "./layouts/ProfileAccountLayout";
+import NoRoutePage from "./Pages/NoRoutePage";
 
 const router = createBrowserRouter([
+  {
+    path: "*",
+    element: <NoRoutePage />,
+  },
   {
     path: "/",
     element: <HomePage />,
