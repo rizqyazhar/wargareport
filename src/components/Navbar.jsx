@@ -1,6 +1,6 @@
 import { Link, NavLink, useNavigate } from "react-router";
 import Button from "./Button";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import LoginModal from "./LoginModal";
 import RegisterModal from "./RegisterModal";
 import { useDispatch, useSelector } from "react-redux";
@@ -14,20 +14,8 @@ export default function Navbar() {
 
   const [openNavSmallDevice, setOpenNavSmallDevice] = useState(false);
 
-  const [citizenLoggedIn, setCitizenLoggedIn] = useState();
-
   const dispatch = useDispatch();
-  const reduxuserLoginState = useSelector((state) => state.userLogin);
-  const reduxAccountsState = useSelector((state) => state.accounts.accounts);
-
-  const userLoggedIn = reduxuserLoginState.loggedIn?.email;
-
-  const findAccount = () => {
-    const citizenAccount = reduxAccountsState?.find(
-      (account) => account.email === userLoggedIn,
-    );
-    return setCitizenLoggedIn(citizenAccount);
-  };
+  const userLoggedIn = useSelector((state) => state.userLogin.loggedIn);
 
   const navigate = useNavigate();
 
@@ -42,12 +30,6 @@ export default function Navbar() {
   const handleLogout = () => {
     dispatch(userLogout());
   };
-
-  useEffect(() => {
-    (async () => {
-      findAccount();
-    })();
-  }, [findAccount]);
 
   return (
     <header className='w-full sticky top-0 z-10 flex justify-center bg-bg-tertiary border-b border-border-secondary'>
@@ -86,22 +68,20 @@ export default function Navbar() {
             }>
             How it works
           </NavLink>
-          {reduxuserLoginState.loggedIn.email &&
-            reduxuserLoginState.loggedIn.role === "Citizen" && (
-              <NavLink
-                to={"/profile"}
-                className={({ isActive }) =>
-                  isActive
-                    ? "font-semibold text-font-quaternary bg-bg-primary rounded-full px-3 py-2.5"
-                    : "font-medium text-font-secondary px-3 py-2.5 hover:underline hover:decoration-wavy"
-                }>
-                My Reports
-              </NavLink>
-            )}
+          {userLoggedIn.email && userLoggedIn.role === "Citizen" && (
+            <NavLink
+              to={"/profile"}
+              className={({ isActive }) =>
+                isActive
+                  ? "font-semibold text-font-quaternary bg-bg-primary rounded-full px-3 py-2.5"
+                  : "font-medium text-font-secondary px-3 py-2.5 hover:underline hover:decoration-wavy"
+              }>
+              My Reports
+            </NavLink>
+          )}
         </div>
         <div className='hidden lg:flex items-center gap-2'>
-          {reduxuserLoginState.loggedIn.email &&
-          reduxuserLoginState.loggedIn.role === "Citizen" ? (
+          {userLoggedIn.email && userLoggedIn.role === "Citizen" ? (
             <div className='relative flex items-center gap-3'>
               <Link to={"/notification"} className='notif-icon-box'>
                 <div className='notif-icon'></div>
@@ -112,14 +92,15 @@ export default function Navbar() {
                 className='user-info-toggle cursor-pointer'>
                 <div className='w-full flex items-center gap-2'>
                   <span className='user-photo uppercase'>
-                    {citizenLoggedIn?.fullname.slice(0, 2)}
+                    {userLoggedIn?.fullname &&
+                      userLoggedIn.fullname.slice(0, 2)}
                   </span>
                   <span className='flex flex-col items-start'>
                     <span className='font-publicSans font-semibold text-xs text-font-primary capitalize truncate'>
-                      {citizenLoggedIn?.fullname}
+                      {userLoggedIn?.fullname}
                     </span>
                     <span className='font-ibmPlexMono font-normal text-[10px] text-bg-primary'>
-                      {citizenLoggedIn?.role}
+                      {userLoggedIn?.role}
                     </span>
                   </span>
                 </div>
@@ -131,10 +112,10 @@ export default function Navbar() {
                     to={"/profile/update-profile"}
                     className='w-full flex flex-col items-start px-4 py-3 hover:bg-bg-quaternary'>
                     <span className='w-full font-semibold text-[13px] text-font-primary capitalize truncate'>
-                      {citizenLoggedIn?.fullname}
+                      {userLoggedIn?.fullname}
                     </span>
                     <span className='font-normal text-[11px] font-ibmPlexMono text-font-tertiary truncate'>
-                      {citizenLoggedIn?.email}
+                      {userLoggedIn?.email}
                     </span>
                   </Link>
                   <Link
@@ -220,22 +201,20 @@ export default function Navbar() {
                     }>
                     How it works
                   </NavLink>
-                  {reduxuserLoginState.loggedIn.email &&
-                    reduxuserLoginState.loggedIn.role === "Citizen" && (
-                      <NavLink
-                        to={"/profile"}
-                        className={({ isActive }) =>
-                          isActive
-                            ? "w-full font-semibold text-font-quaternary bg-bg-primary px-3 py-2.5"
-                            : "w-full font-medium text-font-secondary px-3 py-2.5 hover:underline hover:decoration-wavy"
-                        }>
-                        My Reports
-                      </NavLink>
-                    )}
+                  {userLoggedIn.email && userLoggedIn.role === "Citizen" && (
+                    <NavLink
+                      to={"/profile"}
+                      className={({ isActive }) =>
+                        isActive
+                          ? "w-full font-semibold text-font-quaternary bg-bg-primary px-3 py-2.5"
+                          : "w-full font-medium text-font-secondary px-3 py-2.5 hover:underline hover:decoration-wavy"
+                      }>
+                      My Reports
+                    </NavLink>
+                  )}
                 </div>
                 <div className='flex flex-col items-center gap-3 w-full'>
-                  {reduxuserLoginState.loggedIn.email &&
-                  reduxuserLoginState.loggedIn.role === "Citizen" ? (
+                  {userLoggedIn.email && userLoggedIn.role === "Citizen" ? (
                     <div className='relative flex items-center gap-3'>
                       <Link to={"/notification"} className='notif-icon-box'>
                         <div className='notif-icon'></div>
@@ -246,14 +225,15 @@ export default function Navbar() {
                         className='user-info-toggle cursor-pointer'>
                         <div className='w-full flex items-center gap-2'>
                           <span className='user-photo uppercase'>
-                            {citizenLoggedIn?.fullname.slice(0, 2)}
+                            {userLoggedIn?.fullname &&
+                              userLoggedIn.fullname.slice(0, 2)}
                           </span>
                           <span className='flex flex-col items-start'>
                             <span className='font-publicSans font-semibold text-xs text-font-primary capitalize truncate'>
-                              {citizenLoggedIn?.fullname}
+                              {userLoggedIn?.fullname}
                             </span>
                             <span className='font-ibmPlexMono font-normal text-[10px] text-bg-primary'>
-                              {citizenLoggedIn?.role}
+                              {userLoggedIn?.role}
                             </span>
                           </span>
                         </div>
@@ -265,10 +245,10 @@ export default function Navbar() {
                             to={"/profile/update-profile"}
                             className='w-full flex flex-col items-start px-4 py-3 hover:bg-bg-quaternary'>
                             <span className='w-full font-semibold text-[13px] text-font-primary capitalize truncate'>
-                              {citizenLoggedIn?.fullname}
+                              {userLoggedIn?.fullname}
                             </span>
                             <span className='font-normal text-[11px] font-ibmPlexMono text-font-tertiary truncate'>
-                              {citizenLoggedIn?.email}
+                              {userLoggedIn?.email}
                             </span>
                           </Link>
                           <Link
