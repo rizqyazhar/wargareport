@@ -3,6 +3,7 @@ import CategoryInput from "../components/CategoryInput";
 import { agencies, categoryInputContent } from "../lib/data";
 import { useNavigate, Link } from "react-router";
 import { FormContext } from "../contexts/FormContext";
+import { toast } from "react-toastify";
 
 export default function TopicReportPage() {
   const { setFormReport } = useContext(FormContext);
@@ -15,7 +16,8 @@ export default function TopicReportPage() {
     const formData = new FormData(e.target);
     const categoryValue = formData.get("cat");
 
-    if (!categoryValue) return;
+    if (!categoryValue)
+      return toast.warning("Please select category to continue");
 
     const agency = agencies[categoryValue];
 

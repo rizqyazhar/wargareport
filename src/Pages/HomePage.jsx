@@ -1,23 +1,25 @@
-import { useState, useEffect, useContext } from "react";
+import { useState, useEffect } from "react";
 import MainLayout from "../layouts/MainLayout";
 import Button from "../components/Button";
 import { reportFlowOverviewText } from "../lib/data";
 import ReportFlowCard from "../components/ReportFlowCard";
 import { Link, useNavigate } from "react-router";
 import SmallReportCard from "../components/SmallReportCard";
-import { GetTokenContext } from "../contexts/AuthContext";
+import { useSelector } from "react-redux";
+import { toast } from "react-toastify";
 
 export default function HomePage() {
-  const [token] = useContext(GetTokenContext);
+  const userLoggedIn = useSelector((state) => state.userLogin.loggedIn);
 
   const [datas, setDatas] = useState();
 
   const navigate = useNavigate();
 
   const handleSnapReportBtn = () => {
-    if (!token) return;
+    if (!userLoggedIn.email)
+      return toast.warning("Please log in first to continue.");
 
-    navigate("/add-report");
+    return navigate("/add-report");
   };
 
   useEffect(() => {

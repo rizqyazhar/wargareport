@@ -6,6 +6,7 @@ import RegisterModal from "./RegisterModal";
 import { useDispatch, useSelector } from "react-redux";
 import { userLogout } from "../redux/slices/auth/login.slice";
 import { IoClose, IoMenu } from "react-icons/io5";
+import { toast } from "react-toastify";
 
 export default function Navbar() {
   const [openLoginModal, setOpenLoginModal] = useState(false);
@@ -24,7 +25,9 @@ export default function Navbar() {
   };
 
   const handleAddReportBtn = () => {
-    navigate("/add-report");
+    if (!userLoggedIn.email)
+      return toast.warning("Please log in first to continue");
+    return navigate("/add-report");
   };
 
   const handleLogout = () => {

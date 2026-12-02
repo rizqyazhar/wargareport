@@ -7,6 +7,7 @@ import { FormContext } from "../contexts/FormContext";
 import generateCode from "../lib/generateCode";
 import { useDispatch, useSelector } from "react-redux";
 import { addReport } from "../redux/slices/report/report.slice.js";
+import { toast } from "react-toastify";
 
 const schema = yup.object({
   reportTitle: yup.string().required("Title harus diisi"),
@@ -85,6 +86,8 @@ export default function ReviewSendReportPage() {
         email: alertChannel.includes("email"),
       },
     }));
+
+    toast.success("Your report has been submitted");
 
     reset();
     navigate(`/report-receipt/${reportCode}`);

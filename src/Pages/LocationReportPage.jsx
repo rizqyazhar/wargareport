@@ -1,6 +1,7 @@
 import { useState, useContext } from "react";
 import { FormContext } from "../contexts/FormContext";
 import { useNavigate, Link } from "react-router";
+import { toast } from "react-toastify";
 
 export default function LocationReportPage() {
   const { setFormReport } = useContext(FormContext);
@@ -20,7 +21,8 @@ export default function LocationReportPage() {
 
     const addressValue = formData.get("address-input");
 
-    if (!addressValue) return;
+    if (!addressValue)
+      return toast.warning("Please enter location issue to continue");
 
     setFormReport((prev) => ({ ...prev, address: addressValue }));
     navigate("/add-report/proof");
