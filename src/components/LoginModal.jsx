@@ -7,6 +7,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { useDispatch, useSelector } from "react-redux";
 import { addUserLogin } from "../redux/slices/auth/login.slice.js";
 import { useNavigate } from "react-router";
+import { toast } from "react-toastify";
 
 const schema = yup.object({
   email: yup.string().email("Email tidak valid").required("Email harus diisi"),
@@ -46,7 +47,7 @@ export default function LoginModal(props) {
   };
 
   const handleLoginForm = (data) => {
-    if (!data) return window.alert("Login Failed");
+    if (!data) return toast.error("Login failed");
 
     const {
       email,
@@ -59,7 +60,7 @@ export default function LoginModal(props) {
     } = reduxAccountsState.find((item) => item.email === data.email);
 
     if (email !== data.email || window.atob(password) !== data.password) {
-      return window.alert("Email or password is incorrect");
+      return toast.error("Email or password is incorrect");
     }
 
     dispatch(
@@ -72,7 +73,7 @@ export default function LoginModal(props) {
         reports,
       }),
     );
-    window.alert("Login success");
+    toast.success("Login success");
 
     if (role === "Admin") {
       navigate("/admin/escalation-desk");

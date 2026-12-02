@@ -7,6 +7,7 @@ import AuthLayout from "../layouts/AuthLayout";
 import Button from "../components/Button";
 import { useDispatch, useSelector } from "react-redux";
 import { createAccount } from "../redux/slices/auth/register.slice";
+import { toast } from "react-toastify";
 
 const schema = yup.object({
   fullname: yup.string().required("Nama harus diisi"),
@@ -52,13 +53,13 @@ export default function RegisterModal(props) {
   };
 
   const pushData = (data) => {
-    if (!data) return window.alert("Register Failed");
+    if (!data) return toast.error("Register failed");
     const emailHasBeenUsed = reduxAccountsState?.find(
       (item) => item.email === data.email,
     );
 
     if (emailHasBeenUsed)
-      return window.alert("This account has already been used");
+      return toast.error("This account has already been used");
 
     const passwordEncoded = btoa(data.password);
     dispatch(
@@ -72,7 +73,7 @@ export default function RegisterModal(props) {
       }),
     );
 
-    window.alert("Register Success!");
+    toast.success("Register Success!");
 
     setOpenLoginModal(true);
     setOpenRegisterModal(false);

@@ -32,6 +32,7 @@ import CitizenProtectedRoute from "./layouts/CitizenProtectedRoute";
 import AdminProtectedRoute from "./layouts/AdminProtectedRoute";
 import ProfileAccountLayout from "./layouts/ProfileAccountLayout";
 import NoRoutePage from "./Pages/NoRoutePage";
+import { ToastContainer } from "react-toastify";
 
 const router = createBrowserRouter([
   {
@@ -147,6 +148,7 @@ export default function App() {
     <Provider store={reduxStore}>
       <PersistGate loading={null} persistor={persistor}>
         <RouterProvider router={router} />
+        <ToastContainer position='top-right' autoClose={3000} />
       </PersistGate>
     </Provider>
   );
