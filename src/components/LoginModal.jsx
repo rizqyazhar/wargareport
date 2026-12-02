@@ -49,6 +49,16 @@ export default function LoginModal(props) {
   const handleLoginForm = (data) => {
     if (!data) return toast.error("Login failed");
 
+    const account = reduxAccountsState.find(
+      (item) => item.email === data.email,
+    );
+
+    if (!account) {
+      reset();
+
+      return toast.warning("Create account first");
+    }
+
     const {
       email,
       password,
@@ -57,7 +67,7 @@ export default function LoginModal(props) {
       contact,
       notificationPreferences,
       reports,
-    } = reduxAccountsState.find((item) => item.email === data.email);
+    } = account;
 
     if (email !== data.email || window.atob(password) !== data.password) {
       return toast.error("Email or password is incorrect");
