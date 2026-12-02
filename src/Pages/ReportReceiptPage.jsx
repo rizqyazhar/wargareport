@@ -7,9 +7,18 @@ export default function ReportReceiptPage() {
 
   const reports = useSelector((state) => state.reports.reports);
 
-  const { reportTitle, relevantOfficer, address } = reports.find(
-    (report) => report.reportCode === reportCode,
-  );
+  const reportData = reports.find((report) => report.reportCode === reportCode);
+
+  if (!reportData) return;
+
+  const { reportTitle, relevantOfficer, address, reportDate } = reportData;
+
+  const date = new Date(reportDate).toLocaleTimeString("en-US", {
+    timeZone: "Asia/Jakarta",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  });
 
   return (
     <MainLayout>
@@ -20,7 +29,7 @@ export default function ReportReceiptPage() {
               <img src='/assets/icon/time-icon.svg' alt='submitted-icon' />
               Submitted
             </span>
-            <span>Logged 04:41 PM</span>
+            <span>Logged {date}</span>
           </div>
           <div className='receipt-code-box'>
             <span className='eyebrow-heading text-[13px]'>
