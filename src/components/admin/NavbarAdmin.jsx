@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router";
 import { userLogout } from "../../redux/slices/auth/login.slice";
+import { VscAccount } from "react-icons/vsc";
 
 export default function NavbarAdmin() {
   const [adminLoggedIn, setAdminLoggedIn] = useState();
@@ -38,47 +39,55 @@ export default function NavbarAdmin() {
           WargaReport
         </span>
       </Link>
-      <div className='px-3.25 py-1.75 flex items-center gap-1.5 justify-center rounded-full bg-bg-primary'>
-        <div className='white-shield-icon'></div>
-        <span className='text-sm font-publicSans font-semibold text-font-quaternary'>
-          Admin Console
-        </span>
-      </div>
-      <div className='relative flex items-center gap-3'>
-        <Link to={"/notification"} className='notif-icon-box'>
-          <div className='notif-icon'></div>
-        </Link>
-        <button
-          onClick={() => setOpenModalProfile((prev) => !prev)}
-          className='user-info-toggle cursor-pointer'>
-          <div className='w-full flex items-center gap-2'>
-            <span className='user-photo'>
-              {adminLoggedIn?.fullname.slice(0, 2)}
-            </span>
-            <span className='flex flex-col items-start'>
-              <span className='font-publicSans font-semibold text-xs text-font-primary capitalize'>
-                {adminLoggedIn?.fullname}
+      <div className='flex items-center gap-3'>
+        <div className='px-3.25 py-1.75 flex items-center gap-1.5 justify-center rounded-full bg-bg-primary'>
+          <div className='white-shield-icon'></div>
+          <span className='text-xs lg:text-sm font-publicSans font-semibold text-font-quaternary'>
+            Admin Console
+          </span>
+        </div>
+        <div className='relative flex items-center gap-1 lg:gap-3'>
+          <Link to={"/admin/escalation-desk"} className='notif-icon-box'>
+            <div className='notif-icon'></div>
+          </Link>
+          <button
+            onClick={() => setOpenModalProfile((prev) => !prev)}
+            className='user-info-toggle cursor-pointer hidden lg:flex'>
+            <div className='w-full flex items-center gap-2'>
+              <span className='user-photo'>
+                {adminLoggedIn?.fullname.slice(0, 2)}
               </span>
-              <span className='font-ibmPlexMono font-normal text-[10px] text-bg-primary'>
-                Admin
+              <span className='flex flex-col items-start'>
+                <span className='font-publicSans font-semibold text-xs text-font-primary capitalize'>
+                  {adminLoggedIn?.fullname}
+                </span>
+                <span className='font-ibmPlexMono font-normal text-[10px] text-bg-primary'>
+                  Admin
+                </span>
               </span>
-            </span>
-          </div>
-          <span className='chevron-down-icon'></span>
-        </button>
-        {openModalProfile && (
-          <div className='modal-profile-toggle flex flex-col transition-all duration-300 ease-in-out overflow-hidden'>
-            <button
-              onClick={handleLogout}
-              type='button'
-              className='flex items-center gap-2 px-4 py-3 hover:bg-bg-quaternary cursor-pointer'>
-              <div className='logout-icon'></div>
-              <span className='font-publicSans font-medium text-xs text-font-warning'>
-                Sign Out
-              </span>
-            </button>
-          </div>
-        )}
+            </div>
+            <span className='chevron-down-icon'></span>
+          </button>
+
+          <button
+            onClick={() => setOpenModalProfile((prev) => !prev)}
+            className='lg:hidden cursor-pointer'>
+            <VscAccount className='text-font-primary size-5' />
+          </button>
+          {openModalProfile && (
+            <div className='modal-profile-toggle w-30 h-10 flex items-center transition-all duration-300 ease-in-out overflow-hidden'>
+              <button
+                onClick={handleLogout}
+                type='button'
+                className='w-full flex items-center gap-2 px-4 py-1.5 lg:py-3 hover:bg-bg-quaternary cursor-pointer'>
+                <span className='logout-icon'></span>
+                <span className='font-publicSans font-medium text-xs text-font-warning text-nowrap'>
+                  Sign Out
+                </span>
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );

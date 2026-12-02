@@ -28,7 +28,7 @@ export default function LiveFeedPage() {
           <div className='flex items-center p-1.25 rounded-full border border-border-primary bg-bg-tertiary font-publicSans font-medium text-xs'>
             <label
               htmlFor='feed'
-              className='relative w-full lg:w-fit flex items-center gap-1.5 py-2.5 px-3.25 rounded-none lg:rounded-full hover:cursor-pointer font-medium text-font-secondary bg-inherit has-checked:font-semibold has-checked:text-font-quaternary has-checked:bg-bg-primary'>
+              className='relative w-full lg:w-fit flex items-center gap-1.5 py-2.5 px-3.25 rounded-full hover:cursor-pointer font-medium text-font-secondary bg-inherit has-checked:font-semibold has-checked:text-font-quaternary has-checked:bg-bg-primary'>
               <input
                 id='feed'
                 type='radio'
@@ -41,7 +41,7 @@ export default function LiveFeedPage() {
             </label>
             <label
               htmlFor='map'
-              className='relative w-full lg:w-fit flex items-center gap-1.5 py-2.5 px-3.25 rounded-none lg:rounded-full hover:cursor-pointer font-medium text-font-secondary bg-inherit has-checked:font-semibold has-checked:text-font-quaternary has-checked:bg-bg-primary'>
+              className='relative w-full lg:w-fit flex items-center gap-1.5 py-2.5 px-3.25 rounded-full hover:cursor-pointer font-medium text-font-secondary bg-inherit has-checked:font-semibold has-checked:text-font-quaternary has-checked:bg-bg-primary'>
               <input
                 id='map'
                 type='radio'
@@ -168,11 +168,11 @@ export default function LiveFeedPage() {
         </div>
         <div className='flex flex-col gap-4.5'>
           <div className='flex flex-col lg:flex-row gap-2.5 justify-between items-start lg:items-center '>
-            <div className='flex items-center gap-4.5 lg:gap-6 px-2.5 py-0 lg:py-1.25 lg:px-3.25 font-normal rounded-full border border-border-primary bg-bg-tertiary'>
+            <div className='w-full lg:w-fit flex items-center gap-4.5 lg:gap-6 px-2.5 py-1 lg:py-1.25 lg:px-3.25 font-normal rounded-full border border-border-primary bg-bg-tertiary'>
               <span className='uppercase font-ibmPlexMono text-[10px] text-font-tertiary'>
                 Status:
               </span>
-              <div className='w-fit flex items-center overflow-x-auto'>
+              <div className='w-full lg:w-fit flex items-center overflow-x-auto'>
                 <label
                   className='font-publicSans text-xs relative whitespace-nowrap rounded-full px-2.75 py-1.75 bg-inherit text-font-secondary has-checked:bg-bg-primary has-checked:text-font-quaternary has-checked:font-medium cursor-pointer'
                   htmlFor='all'>

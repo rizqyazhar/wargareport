@@ -1,7 +1,7 @@
 export default function UpdateProfilePage() {
   return (
     <section className='grid grid-cols-1 lg:grid-cols-12 justify-center gap-8'>
-      <form className='lg:col-start-1 lg:col-end-8 px-6 lg:px-8 py-5 lg:py-6.5 flex flex-col gap-5 rounded-[20px] border border-border-primary bg-bg-tertiary'>
+      <form className='col-start-1 col-end-13 md:col-start-1 md:col-end-8 px-6 lg:px-8 py-5 lg:py-6.5 flex flex-col gap-5 rounded-[20px] border border-border-primary bg-bg-tertiary'>
         <div className='form-header'>
           <h2 className='title text-lg'>Filer Identity & Preferences</h2>
           <p className='description text-xs'>

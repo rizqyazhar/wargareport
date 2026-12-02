@@ -12,7 +12,7 @@ export default function OfficerAccountManages() {
   return (
     <>
       <div className='flex flex-col gap-7.5'>
-        <div className='flex justify-between'>
+        <div className='flex flex-col lg:flex-row justify-start items-start lg:justify-between gap-3 lg:gap-0'>
           <div>
             <span className='eyebrow-heading text-[13px] tracking-wider text-font-tertiary'>
               Officer accounts
@@ -33,10 +33,10 @@ export default function OfficerAccountManages() {
             </button>
           </div>
         </div>
-        <div className='table-container outline outline-border-secondary/70'>
-          <table>
-            <thead>
-              <tr>
+        <div className='w-full rounded-2xl overflow-x-auto lg:overflow-x-none lg:overflow-y-auto outline outline-border-primary bg-bg-tertiary'>
+          <table className='w-full table table-auto border-collapse text-left'>
+            <thead className='bg-bg-closed font-medium text-[10px] text-font-secondary font-ibmPlexMono border-b border-border-primary'>
+              <tr className='text-nowrap *:p-2.5 *:lg:p-3'>
                 <th scope='col'>Officer</th>
                 <th scope='col'>Agency</th>
                 <th scope='col'>Badge ID</th>
@@ -44,8 +44,8 @@ export default function OfficerAccountManages() {
                 <th scope='col'>Status</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
+            <tbody className='*:border-t *:border-border-primary'>
+              <tr className='*:px-3 *:py-3.75'>
                 <th scope='row'>
                   <div className='flex flex-col'>
                     <span className='font-publicSans text-xs font-semibold text-font-primary'>
@@ -57,12 +57,14 @@ export default function OfficerAccountManages() {
                   </div>
                 </th>
                 <td className='font-publicSans font-normal text-[13px] text-font-primary'>
-                  Perumda PAM JAYA (Clean Drinking Water)
+                  <div className='w-100 truncate'>
+                    Perumda PAM JAYA (Clean Drinking Water)
+                  </div>
                 </td>
-                <td className='font-ibmPlexMono font-normal text-[13px] text-font-primary'>
+                <td className='font-ibmPlexMono font-normal text-[11px] lg:text-[13px] text-font-primary text-nowrap'>
                   PAM-JKT-044
                 </td>
-                <td className='font-ibmPlexMono font-normal text-[13px] text-font-secondary'>
+                <td className='font-ibmPlexMono font-normal text-[11px] lg:text-[13px] text-font-secondary text-nowrap'>
                   +62 813-8820-4100
                 </td>
                 <td>
@@ -71,7 +73,7 @@ export default function OfficerAccountManages() {
                   </span>
                 </td>
               </tr>
-              <tr>
+              <tr className='*:px-3 *:py-3.75'>
                 <th scope='row'>
                   <div className='flex flex-col'>
                     <span className='font-publicSans text-xs font-semibold text-font-primary'>
@@ -85,10 +87,10 @@ export default function OfficerAccountManages() {
                 <td className='font-publicSans font-normal text-[13px] text-font-primary'>
                   Dinas Bina Marga DKI Jakarta (Roads & Sidewalks)
                 </td>
-                <td className='font-ibmPlexMono font-normal text-[13px] text-font-primary'>
+                <td className='font-ibmPlexMono font-normal text-[11px] lg:text-[13px] text-font-primary text-nowrap'>
                   DBM-JKT-104
                 </td>
-                <td className='font-ibmPlexMono font-normal text-[13px] text-font-secondary'>
+                <td className='font-ibmPlexMono font-normal text-[11px] lg:text-[13px] text-font-secondary text-nowrap'>
                   +62 811-3401-992
                 </td>
                 <td>

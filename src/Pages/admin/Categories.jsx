@@ -8,7 +8,7 @@ export default function Categories() {
   return (
     <>
       <div className='flex flex-col gap-7.5'>
-        <div className='flex justify-between'>
+        <div className='flex flex-col lg:flex-row items-start lg:justify-between gap-3 lg:gap-0'>
           <div>
             <span className='eyebrow-heading text-[13px] tracking-wider text-font-tertiary'>
               Routing taxonomy (7)
@@ -31,7 +31,7 @@ export default function Categories() {
           </div>
         </div>
         <div className='w-full h-100 overflow-y-auto scrollbar-thin flex flex-col bg-bg-tertiary border border-border-primary rounded-2xl'>
-          <div className='w-full px-4.5 py-4 flex justify-between items-center border-b-[0.5px] border-border-primary'>
+          <div className='w-full px-4.5 py-4 flex flex-col lg:flex-row justify-between lg:items-center gap-3 lg:gap-0 border-b-[0.5px] border-border-primary'>
             <div className='flex flex-col gap-1 font-publicSans font-normal text-xs text-font-tertiary'>
               <p className='text-font-primary'>Roads & Transit</p>
               <span>Pothole / Sidewalk (Trotoar)</span>
@@ -39,7 +39,7 @@ export default function Categories() {
                 Assigned to: Dinas Bina Marga DKI Jakarta (Roads & Sidewalks)
               </span>
             </div>
-            <div className='flex items-center gap-3.75 font-ibmPlexMono'>
+            <div className='w-full flex justify-end items-center gap-3.75 font-ibmPlexMono'>
               <span className='text-[11px] text-font-primary font-normal'>
                 48h SLA
               </span>
@@ -55,13 +55,13 @@ export default function Categories() {
               </button>
             </div>
           </div>
-          <div className='w-full px-4.5 py-4 flex justify-between items-center border-b-[0.5px] border-border-primary'>
+          <div className='w-full px-4.5 py-4 flex flex-col lg:flex-row justify-between lg:items-center gap-3 lg:gap-0 border-b-[0.5px] border-border-primary'>
             <div className='flex flex-col gap-1 font-publicSans font-normal text-xs text-font-tertiary'>
               <p className='text-font-primary'>Water & Sewage</p>
               <span>Water Burst / Pipa Bocor</span>
               <span>Assigned to: Perumda PAM JAYA (Clean Drinking Water)</span>
             </div>
-            <div className='flex items-center gap-3.75 font-ibmPlexMono'>
+            <div className='w-full flex justify-end items-center gap-3.75 font-ibmPlexMono'>
               <span className='text-[11px] text-font-primary font-normal'>
                 24h SLA
               </span>
@@ -77,7 +77,7 @@ export default function Categories() {
               </button>
             </div>
           </div>
-          <div className='w-full px-4.5 py-4 flex justify-between items-center border-b-[0.5px] border-border-primary'>
+          <div className='w-full px-4.5 py-4 flex flex-col lg:flex-row justify-between lg:items-center gap-3 lg:gap-0 border-b-[0.5px] border-border-primary'>
             <div className='flex flex-col gap-1 font-publicSans font-normal text-xs text-font-tertiary'>
               <p className='text-font-primary'>Street Lighting</p>
               <span>Dark Street / PJU Padam</span>
@@ -85,7 +85,7 @@ export default function Categories() {
                 Assigned to: Dinas Perhubungan DKI Jakarta (PJU & Traffic)
               </span>
             </div>
-            <div className='flex items-center gap-3.75 font-ibmPlexMono'>
+            <div className='w-full flex justify-end items-center gap-3.75 font-ibmPlexMono'>
               <span className='text-[11px] text-font-primary font-normal'>
                 72h SLA
               </span>
@@ -101,7 +101,7 @@ export default function Categories() {
               </button>
             </div>
           </div>
-          <div className='w-full px-4.5 py-4 flex justify-between items-center border-b-[0.5px] border-border-primary'>
+          <div className='w-full px-4.5 py-4 flex flex-col lg:flex-row justify-between lg:items-center gap-3 lg:gap-0 border-b-[0.5px] border-border-primary'>
             <div className='flex flex-col gap-1 font-publicSans font-normal text-xs text-font-tertiary'>
               <p className='text-font-primary'>Sanitation & Waste</p>
               <span>Trash Pile / Sampah Liar</span>
@@ -109,7 +109,7 @@ export default function Categories() {
                 Assigned to: Dinas Lingkungan Hidup DKI Jakarta (Waste & Rivers)
               </span>
             </div>
-            <div className='flex items-center gap-3.75 font-ibmPlexMono'>
+            <div className='w-full flex justify-end items-center gap-3.75 font-ibmPlexMono'>
               <span className='text-[11px] text-font-primary font-normal'>
                 36h SLA
               </span>
@@ -125,7 +125,7 @@ export default function Categories() {
               </button>
             </div>
           </div>
-          <div className='w-full px-4.5 py-4 flex justify-between items-center border-b-[0.5px] border-border-primary'>
+          <div className='w-full px-4.5 py-4 flex flex-col lg:flex-row justify-between lg:items-center gap-3 lg:gap-0 border-b-[0.5px] border-border-primary'>
             <div className='flex flex-col gap-1 font-publicSans font-normal text-xs text-font-tertiary'>
               <p className='text-font-primary'>Public Parks & Trees</p>
               <span>Hazardous Tree / Rawan Tumbang</span>
@@ -133,7 +133,7 @@ export default function Categories() {
                 Assigned to: Dinas Pertamanan dan Hutan Kota DKI Jakarta
               </span>
             </div>
-            <div className='flex items-center gap-3.75 font-ibmPlexMono'>
+            <div className='w-full flex justify-end items-center gap-3.75 font-ibmPlexMono'>
               <span className='text-[11px] text-font-primary font-normal'>
                 48h SLA
               </span>
@@ -149,7 +149,7 @@ export default function Categories() {
               </button>
             </div>
           </div>
-          <div className='w-full px-4.5 py-4 flex justify-between items-center border-b-[0.5px] border-border-primary'>
+          <div className='w-full px-4.5 py-4 flex flex-col lg:flex-row justify-between lg:items-center gap-3 lg:gap-0 border-b-[0.5px] border-border-primary'>
             <div className='flex flex-col gap-1 font-publicSans font-normal text-xs text-font-tertiary'>
               <p className='text-font-primary'>Noise & Disturbance</p>
               <span>Late-night Noise / Ketertiban</span>
@@ -157,7 +157,7 @@ export default function Categories() {
                 Assigned to: Satpol PP Provinsi DKI Jakarta (Public Order)
               </span>
             </div>
-            <div className='flex items-center gap-3.75 font-ibmPlexMono'>
+            <div className='w-full flex justify-end items-center gap-3.75 font-ibmPlexMono'>
               <span className='text-[11px] text-font-primary font-normal'>
                 48h SLA
               </span>
@@ -173,7 +173,7 @@ export default function Categories() {
               </button>
             </div>
           </div>
-          <div className='w-full px-4.5 py-4 flex justify-between items-center border-b-[0.5px] border-border-primary'>
+          <div className='w-full px-4.5 py-4 flex flex-col lg:flex-row justify-between lg:items-center gap-3 lg:gap-0 border-b-[0.5px] border-border-primary'>
             <div className='flex flex-col gap-1 font-publicSans font-normal text-xs text-font-tertiary'>
               <p className='text-font-primary'>Building & Zoning</p>
               <span>Unsafe Construction / Bangunan</span>
@@ -181,7 +181,7 @@ export default function Categories() {
                 Assigned to: Dinas Cipta Karya, Tata Ruang & Pertanahan (Citata)
               </span>
             </div>
-            <div className='flex items-center gap-3.75 font-ibmPlexMono'>
+            <div className='w-full flex justify-end items-center gap-3.75 font-ibmPlexMono'>
               <span className='text-[11px] text-font-primary font-normal'>
                 72h SLA
               </span>

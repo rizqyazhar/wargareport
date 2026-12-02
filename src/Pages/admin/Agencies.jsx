@@ -8,7 +8,7 @@ export default function Agencies() {
   return (
     <>
       <div className='flex flex-col gap-7.5'>
-        <div className='flex justify-between'>
+        <div className='flex flex-col lg:flex-row justify-start items-start lg:justify-between gap-3 lg:gap-0'>
           <div>
             <span className='eyebrow-heading text-[13px] tracking-wider text-font-tertiary'>
               Registered municipal bureaus (7)
@@ -17,7 +17,7 @@ export default function Agencies() {
               Agencies available for report routing and officer assignment.
             </p>
           </div>
-          <div className='flex flex-col-reverse'>
+          <div className='flex lg:flex-col-reverse'>
             <button
               onClick={() => setShowAddAgencyModal((prev) => !prev)}
               type='button'
@@ -29,10 +29,10 @@ export default function Agencies() {
             </button>
           </div>
         </div>
-        <div className='table-container h-100 scrollbar-thin bg-bg-tertiary outline outline-border-secondary/70'>
-          <table>
-            <thead>
-              <tr>
+        <div className='w-full rounded-2xl overflow-x-auto lg:overflow-x-none lg:overflow-y-auto outline outline-border-primary bg-bg-tertiary'>
+          <table className='w-full table table-auto border-collapse text-left'>
+            <thead className='bg-bg-closed font-medium text-[10px] text-font-secondary font-ibmPlexMono border-b border-border-primary'>
+              <tr className='text-nowrap *:p-2.5 *:lg:p-3'>
                 <th scope='col'>Agency</th>
                 <th scope='col'>Contact Phone</th>
                 <th scope='col'>Avg Response</th>
@@ -40,8 +40,8 @@ export default function Agencies() {
                 <th scope='col'>Settings</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
+            <tbody className='*:border-t *:border-border-primary'>
+              <tr className='*:px-3 *:py-3.75'>
                 <th scope='row'>
                   <div className='flex flex-col'>
                     <span className='font-publicSans text-xs font-semibold text-font-primary'>
@@ -52,13 +52,13 @@ export default function Agencies() {
                     </span>
                   </div>
                 </th>
-                <td className='font-ibmPlexMono text-[13px] font-normal text-font-secondary'>
+                <td className='font-ibmPlexMono text-[11px] lg:text-[13px] text-nowrap font-normal text-font-secondary'>
                   +62 (21) 384-5120
                 </td>
-                <td className='font-ibmPlexMono font-normal text-[13px] text-bg-primary'>
+                <td className='font-ibmPlexMono font-normal text-[11px] lg:text-[13px] text-bg-primary'>
                   2.1d
                 </td>
-                <td className='font-ibmPlexMono font-normal text-[13px] text-font-primary'>
+                <td className='font-ibmPlexMono font-normal text-[11px] lg:text-[13px] text-font-primary'>
                   142
                 </td>
                 <td>
@@ -71,7 +71,7 @@ export default function Agencies() {
                   </button>
                 </td>
               </tr>
-              <tr>
+              <tr className='*:px-3 *:py-3.75'>
                 <th scope='row'>
                   <div className='flex flex-col'>
                     <span className='font-publicSans text-xs font-semibold text-font-primary'>
@@ -82,13 +82,13 @@ export default function Agencies() {
                     </span>
                   </div>
                 </th>
-                <td className='font-ibmPlexMono text-[13px] font-normal text-font-secondary'>
+                <td className='font-ibmPlexMono text-[11px] lg:text-[13px] text-nowrap font-normal text-font-secondary'>
                   +62 (21) 570-4250
                 </td>
-                <td className='font-ibmPlexMono font-normal text-[13px] text-bg-primary'>
+                <td className='font-ibmPlexMono font-normal text-[11px] lg:text-[13px] text-bg-primary'>
                   1.4d
                 </td>
-                <td className='font-ibmPlexMono font-normal text-[13px] text-font-primary'>
+                <td className='font-ibmPlexMono font-normal text-[11px] lg:text-[13px] text-font-primary'>
                   64
                 </td>
                 <td>
@@ -101,7 +101,7 @@ export default function Agencies() {
                   </button>
                 </td>
               </tr>
-              <tr>
+              <tr className='*:px-3 *:py-3.75'>
                 <th scope='row'>
                   <div className='flex flex-col'>
                     <span className='font-publicSans text-xs font-semibold text-font-primary'>
@@ -112,13 +112,13 @@ export default function Agencies() {
                     </span>
                   </div>
                 </th>
-                <td className='font-ibmPlexMono text-[13px] font-normal text-font-secondary'>
+                <td className='font-ibmPlexMono text-[11px] lg:text-[13px] text-nowrap font-normal text-font-secondary'>
                   +62 (21) 350-1349
                 </td>
-                <td className='font-ibmPlexMono font-normal text-[13px] text-bg-primary'>
+                <td className='font-ibmPlexMono font-normal text-[11px] lg:text-[13px] text-bg-primary'>
                   1.8d
                 </td>
-                <td className='font-ibmPlexMono font-normal text-[13px] text-font-primary'>
+                <td className='font-ibmPlexMono font-normal text-[11px] lg:text-[13px] text-font-primary'>
                   95
                 </td>
                 <td>
@@ -131,7 +131,7 @@ export default function Agencies() {
                   </button>
                 </td>
               </tr>
-              <tr>
+              <tr className='*:px-3 *:py-3.75'>
                 <th scope='row'>
                   <div className='flex flex-col'>
                     <span className='font-publicSans text-xs font-semibold text-font-primary'>
@@ -142,13 +142,13 @@ export default function Agencies() {
                     </span>
                   </div>
                 </th>
-                <td className='font-ibmPlexMono text-[13px] font-normal text-font-secondary'>
+                <td className='font-ibmPlexMono text-[11px] lg:text-[13px] text-nowrap font-normal text-font-secondary'>
                   +62 (21) 809-2740
                 </td>
-                <td className='font-ibmPlexMono font-normal text-[13px] text-bg-primary'>
+                <td className='font-ibmPlexMono font-normal text-[11px] lg:text-[13px] text-bg-primary'>
                   1.6d
                 </td>
-                <td className='font-ibmPlexMono font-normal text-[13px] text-font-primary'>
+                <td className='font-ibmPlexMono font-normal text-[11px] lg:text-[13px] text-font-primary'>
                   89
                 </td>
                 <td>
@@ -161,7 +161,7 @@ export default function Agencies() {
                   </button>
                 </td>
               </tr>
-              <tr>
+              <tr className='*:px-3 *:py-3.75'>
                 <th scope='row'>
                   <div className='flex flex-col'>
                     <span className='font-publicSans text-xs font-semibold text-font-primary'>
@@ -172,13 +172,13 @@ export default function Agencies() {
                     </span>
                   </div>
                 </th>
-                <td className='font-ibmPlexMono text-[13px] font-normal text-font-secondary'>
+                <td className='font-ibmPlexMono text-[11px] lg:text-[13px] text-nowrap font-normal text-font-secondary'>
                   +62 (21) 532-8454
                 </td>
-                <td className='font-ibmPlexMono font-normal text-[13px] text-bg-primary'>
+                <td className='font-ibmPlexMono font-normal text-[11px] lg:text-[13px] text-bg-primary'>
                   2.8d
                 </td>
-                <td className='font-ibmPlexMono font-normal text-[13px] text-font-primary'>
+                <td className='font-ibmPlexMono font-normal text-[11px] lg:text-[13px] text-font-primary'>
                   41
                 </td>
                 <td>
@@ -191,7 +191,7 @@ export default function Agencies() {
                   </button>
                 </td>
               </tr>
-              <tr>
+              <tr className='*:px-3 *:py-3.75'>
                 <th scope='row'>
                   <div className='flex flex-col'>
                     <span className='font-publicSans text-xs font-semibold text-font-primary'>
@@ -202,13 +202,13 @@ export default function Agencies() {
                     </span>
                   </div>
                 </th>
-                <td className='font-ibmPlexMono text-[13px] font-normal text-font-secondary'>
+                <td className='font-ibmPlexMono text-[11px] lg:text-[13px] text-nowrap font-normal text-font-secondary'>
                   +62 (21) 382-2255
                 </td>
-                <td className='font-ibmPlexMono font-normal text-[13px] text-bg-primary'>
+                <td className='font-ibmPlexMono font-normal text-[11px] lg:text-[13px] text-bg-primary'>
                   2.3d
                 </td>
-                <td className='font-ibmPlexMono font-normal text-[13px] text-font-primary'>
+                <td className='font-ibmPlexMono font-normal text-[11px] lg:text-[13px] text-font-primary'>
                   53
                 </td>
                 <td>
@@ -221,7 +221,7 @@ export default function Agencies() {
                   </button>
                 </td>
               </tr>
-              <tr>
+              <tr className='*:px-3 *:py-3.75'>
                 <th scope='row'>
                   <div className='flex flex-col'>
                     <span className='font-publicSans text-xs font-semibold text-font-primary'>
@@ -232,13 +232,13 @@ export default function Agencies() {
                     </span>
                   </div>
                 </th>
-                <td className='font-ibmPlexMono text-[13px] font-normal text-font-secondary'>
+                <td className='font-ibmPlexMono text-[11px] lg:text-[13px] text-nowrap font-normal text-font-secondary'>
                   +62 (21) 382-2081
                 </td>
-                <td className='font-ibmPlexMono font-normal text-[13px] text-bg-primary'>
+                <td className='font-ibmPlexMono font-normal text-[11px] lg:text-[13px] text-bg-primary'>
                   2.6d
                 </td>
-                <td className='font-ibmPlexMono font-normal text-[13px] text-font-primary'>
+                <td className='font-ibmPlexMono font-normal text-[11px] lg:text-[13px] text-font-primary'>
                   37
                 </td>
                 <td>

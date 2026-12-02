@@ -1,7 +1,9 @@
 export default function Input(props) {
   const { labelText, ...rest } = props;
   return (
-    <label htmlFor='complaint-reference-id-input' class='flex flex-col gap-1.5'>
+    <label
+      htmlFor='complaint-reference-id-input'
+      className='flex flex-col gap-1.5'>
       <span className='font-ibmPlexMono font-medium text-[10px] uppercase text-font-secondary tracking-[0.5px]'>
         {labelText}
       </span>

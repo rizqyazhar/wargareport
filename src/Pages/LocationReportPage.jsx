@@ -52,10 +52,10 @@ export default function LocationReportPage() {
               name='wilayah-select-option'
               id='wilayah-select-option'
               className='w-full h-full border-none outline-none bg-inherit font-publicSans text-[13px]'>
-              <option value='coblong'>Coblong</option>
-              <option value='coblong'>Cidadap</option>
-              <option value='coblong'>Bandung Wetan</option>
-              <option value='coblong'>Cibeunying Kaler</option>
+              <option value='Coblong'>Coblong</option>
+              <option value='Cidadap'>Cidadap</option>
+              <option value='Bandung Wetan'>Bandung Wetan</option>
+              <option value='Cibeunying Kaler'>Cibeunying Kaler</option>
             </select>
           </div>
         </div>
@@ -68,7 +68,7 @@ export default function LocationReportPage() {
           <div className='flex items-center gap-1.5 font-medium text-xs font-publicSans text-font-secondary flex-wrap lg:flex-nowrap'>
             <label
               htmlFor='jl-dago'
-              className='relative w-full lg:w-fit cursor-pointer border border-border-secondary flex items-center gap-1.5 py-2.5 px-3.25 rounded-none lg:rounded-full has-checked:bg-bg-quaternary'>
+              className='relative w-fit cursor-pointer border border-border-secondary flex items-center gap-1.5 py-2.5 px-3.25 rounded-full has-checked:bg-bg-quaternary'>
               <input
                 onChange={(e) => setAddressInputValue(e.target.value)}
                 type='radio'
@@ -81,7 +81,7 @@ export default function LocationReportPage() {
             </label>
             <label
               htmlFor='itb'
-              className='relative w-full lg:w-fit cursor-pointer border border-border-secondary flex items-center gap-1.5 py-2.5 px-3.25 rounded-none lg:rounded-full has-checked:bg-bg-quaternary'>
+              className='relative w-fit cursor-pointer border border-border-secondary flex items-center gap-1.5 py-2.5 px-3.25 rounded-full has-checked:bg-bg-quaternary'>
               <input
                 onChange={(e) => setAddressInputValue(e.target.value)}
                 type='radio'
@@ -94,7 +94,7 @@ export default function LocationReportPage() {
             </label>
             <label
               htmlFor='simpang-dago'
-              className='relative w-full lg:w-fit cursor-pointer border border-border-secondary flex items-center gap-1.5 py-2.5 px-3.25 rounded-none lg:rounded-full has-checked:bg-bg-quaternary'>
+              className='relative w-fit cursor-pointer border border-border-secondary flex items-center gap-1.5 py-2.5 px-3.25 rounded-full has-checked:bg-bg-quaternary'>
               <input
                 onChange={(e) => setAddressInputValue(e.target.value)}
                 type='radio'
@@ -107,7 +107,7 @@ export default function LocationReportPage() {
             </label>
             <label
               htmlFor='pasar-dago'
-              className='relative w-full lg:w-fit cursor-pointer border border-border-secondary flex items-center gap-1.5 py-2.5 px-3.25 rounded-none lg:rounded-full has-checked:bg-bg-quaternary'>
+              className='relative w-fit cursor-pointer border border-border-secondary flex items-center gap-1.5 py-2.5 px-3.25 rounded-full has-checked:bg-bg-quaternary'>
               <input
                 onChange={(e) => setAddressInputValue(e.target.value)}
                 type='radio'
@@ -120,7 +120,7 @@ export default function LocationReportPage() {
             </label>
             <label
               htmlFor='jl-ir-juanda'
-              className='relative w-full lg:w-fit cursor-pointer border border-border-secondary flex items-center gap-1.5 py-2.5 px-3.25 rounded-none lg:rounded-full has-checked:bg-bg-quaternary'>
+              className='relative w-fit cursor-pointer border border-border-secondary flex items-center gap-1.5 py-2.5 px-3.25 rounded-full has-checked:bg-bg-quaternary'>
               <input
                 onChange={(e) => setAddressInputValue(e.target.value)}
                 type='radio'
@@ -156,14 +156,14 @@ export default function LocationReportPage() {
         </div>
         <div className='flex flex-col gap-1.5'>
           <div className='w-full flex items-center gap-2.25 rounded-xl border border-border-secondary overflow-hidden'>
-            <div className='w-full h-full py-2.75 px-3.5 flex justify-between items-center bg-bg-closed'>
+            <div className='w-full h-full py-2.75 px-2 lg:px-3.5 flex justify-between items-center bg-bg-closed'>
               <div className='location-icon'></div>
-              <p className='font-publicSans text-xs font-semibold'>
+              <p className='font-publicSans text-[10px] lg:text-xs font-semibold'>
                 Coordinates auto-pinned
               </p>
-              <span className='font-ibmPlexMono text-[13px] text-font-tertiary'>
+              <p className='font-ibmPlexMono text-[8px] lg:text-[13px] text-font-tertiary text-nowrap'>
                 6.2088° S, 106.8456° E (WIB)
-              </span>
+              </p>
             </div>
           </div>
         </div>

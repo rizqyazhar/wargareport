@@ -125,7 +125,7 @@ export default function ReviewSendReportPage() {
           <label
             htmlFor='report-title-input'
             className='fit-content flex items-center justify-between'>
-            <span className='eyebrow-heading text-[10px] text-font-secondary'>
+            <span className='eyebrow-heading text-[8px] lg:text-[10px] text-font-secondary'>
               Concise Title *
             </span>
           </label>
@@ -133,12 +133,12 @@ export default function ReviewSendReportPage() {
             <input
               id='report-title-input'
               {...register("reportTitle")}
-              className='w-full border-none outline-none font-normal text-[13px] bg-inherit text-font-primary font-publicSans'
+              className='w-full border-none outline-none font-normal text-[11px] lg:text-[13px] bg-inherit text-font-primary font-publicSans'
               type='text'
               placeholder='Pohon tumbang di depan Kebun Binatang samping Kampus ITB'
             />
           </div>
-          <p className='text-font-warning text-xs'>
+          <p className='text-font-warning text-[10px] lg:text-xs'>
             {errors.reportTitle?.message}
           </p>
         </div>
@@ -146,7 +146,7 @@ export default function ReviewSendReportPage() {
           <label
             htmlFor='report-textarea-input'
             className='w-full flex justify-between items-center font-ibmPlexMono'>
-            <span className='eyebrow-heading text-[10px] text-font-secondary'>
+            <span className='eyebrow-heading text-[8px] lg:text-[10px] text-font-secondary'>
               Incident Observation Details *
             </span>
             <span className='font-normal text-[13px] text-font-tertiary'>
@@ -159,7 +159,7 @@ export default function ReviewSendReportPage() {
             {...register("descriptionReport")}
             className='w-full h-22.5 px-2.75 py-3.5 resize-none border border-border-secondary rounded-2xl outline-none overflow-y-auto font-publicSans text-[13px] text-font-primary bg-inherit'
             placeholder='Pohon tumbang sekitar lokasi mengganggu mobilitas masyarakat yang melintas, mohon untuk diperhatikan'></textarea>
-          <p className='text-font-warning text-xs'>
+          <p className='text-font-warning text-[10px] lg:text-xs'>
             {errors.descriptionReport?.message}
           </p>
         </div>
@@ -168,7 +168,7 @@ export default function ReviewSendReportPage() {
           <div className='w-full flex justify-between items-center'>
             <label
               htmlFor='anonym-checkbox-input'
-              className='anonym-checkbox-label flex flex-col w-full font-publicSans text-xs font-semibold'>
+              className='anonym-checkbox-label flex flex-col w-full font-publicSans text-[10px] lg:text-xs font-semibold'>
               Post anonymously on public feed
               <span className='font-normal text-font-tertiary'>
                 Your name will be masked as Warga Anonim on open records.
@@ -188,7 +188,7 @@ export default function ReviewSendReportPage() {
             <label
               htmlFor='filername-input'
               className='fit-content flex items-center justify-between'>
-              <span className='eyebrow-heading text-[10px] text-font-secondary'>
+              <span className='eyebrow-heading text-[8px] lg:text-[10px] text-font-secondary'>
                 Filer Name *
               </span>
             </label>
@@ -197,12 +197,12 @@ export default function ReviewSendReportPage() {
                 readOnly
                 id='filername-input'
                 {...register("reporterName")}
-                className='w-full border-none outline-none font-normal text-[13px] bg-inherit text-font-primary font-publicSans capitalize cursor-not-allowed'
+                className='w-full border-none outline-none font-normal text-[11px] lg:text-[13px] bg-inherit text-font-primary font-publicSans capitalize cursor-not-allowed'
                 type='text'
                 placeholder='Fahrul Septiana'
               />
             </div>
-            <p className='text-font-warning text-xs'>
+            <p className='text-font-warning text-[10px] lg:text-xs'>
               {errors.reporterName?.message}
             </p>
           </div>
@@ -210,7 +210,7 @@ export default function ReviewSendReportPage() {
             <label
               htmlFor='email-input'
               className='fit-content flex items-center justify-between'>
-              <span className='eyebrow-heading text-[10px] text-font-secondary'>
+              <span className='eyebrow-heading text-[8px] lg:text-[10px] text-font-secondary'>
                 Email for Status Alerts *
               </span>
             </label>
@@ -219,12 +219,12 @@ export default function ReviewSendReportPage() {
                 readOnly
                 id='email-input'
                 {...register("reporterEmail")}
-                className='w-full border-none outline-none font-normal text-[13px] bg-inherit text-font-primary font-publicSans cursor-not-allowed'
+                className='w-full border-none outline-none font-normal text-[11px] lg:text-[13px] bg-inherit text-font-primary font-publicSans cursor-not-allowed'
                 type='email'
                 placeholder='fahrul@wargareport.id'
               />
             </div>
-            <p className='text-font-warning text-xs'>
+            <p className='text-font-warning text-[10px] lg:text-xs'>
               {errors.reporterEmail?.message}
             </p>
           </div>
@@ -232,7 +232,7 @@ export default function ReviewSendReportPage() {
             <label
               htmlFor='contact-input'
               className='fit-content flex items-center justify-between'>
-              <span className='eyebrow-heading text-[10px] text-font-secondary'>
+              <span className='eyebrow-heading text-[8px] lg:text-[10px] text-font-secondary'>
                 Phone / WhatsApp
               </span>
             </label>
@@ -241,7 +241,7 @@ export default function ReviewSendReportPage() {
                 readOnly
                 id='contact-input'
                 {...register("reporterContact")}
-                className='w-full border-none outline-none font-normal text-[13px] bg-inherit text-font-primary font-publicSans cursor-not-allowed'
+                className='w-full border-none outline-none font-normal text-[11px] lg:text-[13px] bg-inherit text-font-primary font-publicSans cursor-not-allowed'
                 type='text'
                 placeholder='+62 812-9842-1054'
               />
@@ -251,7 +251,7 @@ export default function ReviewSendReportPage() {
             <label
               htmlFor='email-alert-status'
               className='fit-content flex items-center justify-between'>
-              <span className='eyebrow-heading text-[10px] text-font-secondary'>
+              <span className='eyebrow-heading text-[8px] lg:text-[10px] text-font-secondary'>
                 Status alert channels
               </span>
             </label>
@@ -288,12 +288,12 @@ export default function ReviewSendReportPage() {
             />
             <label
               htmlFor='confirm-policy'
-              className='font-publicSans text-[13px] text-font-secondary'>
+              className='font-publicSans text-[11px] lg:text-[13px] text-font-secondary'>
               I confirm this incident was authentically observed on-site under
               Law No. 25/2009.
             </label>
           </div>
-          <p className='text-font-warning text-xs'>
+          <p className='text-font-warning text-[10px] lg:text-xs'>
             {errors.confirmPolicy?.message}
           </p>
         </div>

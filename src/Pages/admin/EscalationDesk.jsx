@@ -6,7 +6,7 @@ export default function EscalationDesk() {
   return (
     <>
       <div className='flex flex-col gap-7.5'>
-        <div className='flex justify-between'>
+        <div className='flex flex-col lg:flex-row justify-between gap-3 lg:gap-0'>
           <div>
             <span className='eyebrow-heading text-[13px] tracking-wider text-font-tertiary'>
               Verification & agency routing
@@ -16,7 +16,7 @@ export default function EscalationDesk() {
               submitted Nov 20, 07:09 AM GMT+7.
             </p>
           </div>
-          <div className='flex flex-col-reverse'>
+          <div className='flex lg:flex-col-reverse'>
             <div className='px-3.25 py-1.75 flex items-center gap-1.5 justify-center rounded-full bg-bg-tertiary border border-border-secondary'>
               <div className='black-shield-icon'></div>
               <span className='text-xs font-publicSans font-semibold text-font-primary'>
@@ -33,15 +33,15 @@ export default function EscalationDesk() {
                 id='search-input'
                 name='search-input'
                 placeholder='Search by ID, title, category, or street…'
-                className='w-1/3 bg-bg-tertiary border border-border-secondary rounded-xl px-3.5 py-2.75 text-[13px] font-publicSans font-normal text-font-tertiary'
+                className='w-1/3 bg-bg-tertiary border border-border-secondary outline-none rounded-xl px-3.5 py-2.75 text-[13px] font-publicSans font-normal text-font-tertiary'
               />
             </label>
             <button type='submit' className='opacity-0' />
           </form>
-          <div className='table-container outline outline-border-secondary/70'>
-            <table>
-              <thead>
-                <tr>
+          <div className='w-full rounded-2xl overflow-x-auto lg:overflow-x-none lg:overflow-y-auto outline outline-border-primary bg-bg-tertiary'>
+            <table className='w-full table table-auto border-collapse text-left'>
+              <thead className='bg-bg-closed font-medium text-[10px] text-font-secondary font-ibmPlexMono border-b border-border-primary'>
+                <tr className='text-nowrap *:p-2.5 *:lg:p-3'>
                   <th scope='col'>Case</th>
                   <th scope='col'>Proposed route</th>
                   <th scope='col'>Submitted</th>
@@ -49,11 +49,11 @@ export default function EscalationDesk() {
                   <th scope='col'>Action</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
+              <tbody className='*:border-t *:border-border-primary'>
+                <tr className='*:px-3 *:py-3.75'>
                   <th scope='row'>
-                    <div className='flex flex-col'>
-                      <span className='font-publicSans text-xs font-semibold text-font-primary'>
+                    <div className='w-100 flex flex-col'>
+                      <span className='font-publicSans text-xs font-semibold text-font-primary truncate'>
                         Heavy excavation equipment operating past 22:00 WIB in
                         residential alley
                       </span>
@@ -63,19 +63,19 @@ export default function EscalationDesk() {
                     </div>
                   </th>
                   <td>
-                    <div className='flex flex-col'>
-                      <span className='font-publicSans font-normal text-[13px] text-font-primary'>
+                    <div className='w-50 flex flex-col'>
+                      <span className='font-publicSans font-normal text-[13px] text-font-primary truncate'>
                         Noise & Disturbance
                       </span>
-                      <span className='font-publicSans font-normal text-xs text-font-tertiary'>
+                      <span className='font-publicSans font-normal text-xs text-font-tertiary truncate'>
                         Satpol PP Provinsi DKI Jakarta (Public Order)
                       </span>
                     </div>
                   </td>
-                  <td className='font-ibmPlexMono font-normal text-[13px] text-font-primary'>
+                  <td className='font-ibmPlexMono font-normal text-[11px] lg:text-[13px] text-font-primary text-nowrap'>
                     Nov 20, 07:09 AM GMT+7
                   </td>
-                  <td className='font-ibmPlexMono font-normal text-[13px] text-font-primary'>
+                  <td className='font-ibmPlexMono font-normal text-[10px] lg:text-[13px] text-font-primary text-nowrap'>
                     1 file
                   </td>
                   <td>

@@ -83,7 +83,7 @@ export default function RegisterModal(props) {
   return (
     <AuthLayout>
       <div className='w-[90%] md:w-[50%] lg:w-[40%] h-fit overflow-hidden rounded-[20px] border border-border-secondary bg-bg-tertiary'>
-        <div className='flex justify-between items-start py-3 px-5 lg:py-6 lg:px-7.5 bg-bg-closed border-b border-border-primary '>
+        <div className='h-fit flex justify-between items-start py-3 px-5 lg:py-6 lg:px-7.5 bg-bg-closed border-b border-border-primary '>
           <div className='flex flex-col gap-0.75'>
             <p className='title text-sm lg:text-lg'>Register Citizen Account</p>
             <p className='description text-[10px] lg:text-xs'>
@@ -107,7 +107,7 @@ export default function RegisterModal(props) {
             </svg>
           </button>
         </div>
-        <div className='flex flex-col gap-2.5 lg:gap-5 p-2 lg:p-4'>
+        <div className='h-70 flex flex-col gap-2.5 lg:gap-5 p-2 lg:p-4'>
           <div className='grid grid-cols-1 md:grid-cols-2 items-center gap-2'>
             <button
               onClick={handleOpenLoginModal}
@@ -123,7 +123,7 @@ export default function RegisterModal(props) {
           </div>
           <form
             onSubmit={handleSubmit(pushData)}
-            className='flex flex-col gap-2 lg:gap-3'>
+            className='flex flex-col gap-2 lg:gap-3 overflow-y-auto'>
             <div className='flex flex-col gap-1.5'>
               <label
                 htmlFor='fullname-input'

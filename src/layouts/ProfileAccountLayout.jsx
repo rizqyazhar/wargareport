@@ -9,17 +9,17 @@ export default function ProfileAccountLayout() {
           <span className='eyebrow-heading text-[11px] text-font-tertiary'>
             Citizen Management
           </span>
-          <h1 className='title text-[35px]'>Account & Case History</h1>
+          <h1 className='title text-3xl lg:text-4xl'>Account & Case History</h1>
         </div>
       </section>
-      <section className='flex items-center gap-0.75 md:gap-1.25 pb-3.25 border-b border-border-primary'>
+      <section className='w-full flex items-center gap-0.75 md:gap-1.25 pb-3.25 border-b border-border-primary text-nowrap overflow-x-auto'>
         <NavLink to={"/profile/my-report"}>
           {({ isActive }) => (
             <span
               className={
                 isActive
-                  ? "w-fit flex items-center gap-1.5 px-3.25 py-2.5 rounded-full text-[13px] font-medium text-font-quaternary bg-bg-primary"
-                  : "w-fit flex items-center gap-1.5 px-3.25 py-2.5 rounded-full text-[13px] font-medium text-font-secondary bg-inherit"
+                  ? "w-fit flex items-center gap-1.5 px-2 lg:px-3.25 py-1 lg:py-2.5 rounded-full text-[10px] lg:text-[13px] font-medium text-font-quaternary bg-bg-primary"
+                  : "w-fit flex items-center gap-1.5 px-2 lg:px-3.25 py-1 lg:py-2.5 rounded-full text-[10px] lg:text-[13px] font-medium text-font-secondary bg-inherit"
               }>
               My complaints
             </span>
@@ -30,8 +30,8 @@ export default function ProfileAccountLayout() {
             <span
               className={
                 isActive
-                  ? "w-fit flex items-center gap-1.5 px-3.25 py-2.5 rounded-full text-[13px] font-medium text-font-quaternary bg-bg-primary"
-                  : "w-fit flex items-center gap-1.5 px-3.25 py-2.5 rounded-full text-[13px] font-medium text-font-secondary bg-inherit"
+                  ? "w-fit flex items-center gap-1.5 px-2 lg:px-3.25 py-1 lg:py-2.5 rounded-full text-[10px] lg:text-[13px] font-medium text-font-quaternary bg-bg-primary"
+                  : "w-fit flex items-center gap-1.5 px-2 lg:px-3.25 py-1 lg:py-2.5 rounded-full text-[10px] lg:text-[13px] font-medium text-font-secondary bg-inherit"
               }>
               Profile
             </span>
@@ -42,8 +42,8 @@ export default function ProfileAccountLayout() {
             <span
               className={
                 isActive
-                  ? "w-fit flex items-center gap-1.5 px-3.25 py-2.5 rounded-full text-[13px] font-medium text-font-quaternary bg-bg-primary"
-                  : "w-fit flex items-center gap-1.5 px-3.25 py-2.5 rounded-full text-[13px] font-medium text-font-secondary bg-inherit"
+                  ? "w-fit flex items-center gap-1.5 px-2 lg:px-3.25 py-1 lg:py-2.5 rounded-full text-[10px] lg:text-[13px] font-medium text-font-quaternary bg-bg-primary"
+                  : "w-fit flex items-center gap-1.5 px-2 lg:px-3.25 py-1 lg:py-2.5 rounded-full text-[10px] lg:text-[13px] font-medium text-font-secondary bg-inherit"
               }>
               Notifications
             </span>
@@ -54,8 +54,8 @@ export default function ProfileAccountLayout() {
             <span
               className={
                 isActive
-                  ? "w-fit flex items-center gap-1.5 px-3.25 py-2.5 rounded-full text-[13px] font-medium text-font-quaternary bg-bg-primary"
-                  : "w-fit flex items-center gap-1.5 px-3.25 py-2.5 rounded-full text-[13px] font-medium text-font-secondary bg-inherit"
+                  ? "w-fit flex items-center gap-1.5 px-2 lg:px-3.25 py-1 lg:py-2.5 rounded-full text-[10px] lg:text-[13px] font-medium text-font-quaternary bg-bg-primary"
+                  : "w-fit flex items-center gap-1.5 px-2 lg:px-3.25 py-1 lg:py-2.5 rounded-full text-[10px] lg:text-[13px] font-medium text-font-secondary bg-inherit"
               }>
               Privacy & data
             </span>
@@ -66,8 +66,8 @@ export default function ProfileAccountLayout() {
             <span
               className={
                 isActive
-                  ? "w-fit flex items-center gap-1.5 px-3.25 py-2.5 rounded-full text-[13px] font-medium text-font-quaternary bg-bg-primary"
-                  : "w-fit flex items-center gap-1.5 px-3.25 py-2.5 rounded-full text-[13px] font-medium text-font-secondary bg-inherit"
+                  ? "w-fit flex items-center gap-1.5 px-2 lg:px-3.25 py-1 lg:py-2.5 rounded-full text-[10px] lg:text-[13px] font-medium text-font-quaternary bg-bg-primary"
+                  : "w-fit flex items-center gap-1.5 px-2 lg:px-3.25 py-1 lg:py-2.5 rounded-full text-[10px] lg:text-[13px] font-medium text-font-secondary bg-inherit"
               }>
               Security
             </span>
