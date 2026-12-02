@@ -201,7 +201,7 @@ export default function Categories() {
       </div>
       {showAddCatModal && (
         <div className='absolute top-0 inset-0 z-30 w-full min-h-dvh bg-[rgba(19,35,27,0.55)]'>
-          <div className='fixed w-3/4 md:w-1/3 h-screen top-0 right-0 bg-white flex flex-col'>
+          <div className='fixed w-3/4 md:w-1/2 lg::w-1/3 h-screen top-0 right-0 bg-white flex flex-col'>
             <div className='px-5.5 pt-7.5 pb-5.75 bg-bg-submitted border-b border-border-primary flex justify-between'>
               <div className='flex flex-col gap-1'>
                 <span className='eyebrow-heading text-[11px] text-font-tertiary'>
@@ -354,7 +354,7 @@ export default function Categories() {
       )}
       {showEditCatModal && (
         <div className='absolute top-0 inset-0 z-30 w-full min-h-dvh bg-[rgba(19,35,27,0.55)]'>
-          <div className='fixed w-3/4 md:w-1/3 h-screen top-0 right-0 bg-white flex flex-col'>
+          <div className='fixed w-3/4 md:w-1/2 lg::w-1/3 h-screen top-0 right-0 bg-white flex flex-col'>
             <div className='px-5.5 pt-7.5 pb-5.75 bg-bg-submitted border-b border-border-primary flex justify-between'>
               <div className='flex flex-col gap-1'>
                 <span className='eyebrow-heading text-[11px] text-font-tertiary'>

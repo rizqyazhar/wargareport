@@ -105,7 +105,7 @@ export default function OfficerAccountManages() {
       </div>
       {showAddOfficerAccountModal && (
         <div className='absolute top-0 inset-0 z-30 w-full min-h-dvh bg-[rgba(19,35,27,0.55)]'>
-          <div className='fixed w-3/4 md:w-1/3 h-screen top-0 right-0 bg-white flex flex-col'>
+          <div className='fixed w-3/4 md:w-1/2 lg:w-1/3 h-screen top-0 right-0 bg-white flex flex-col'>
             <div className='px-5.5 pt-7.5 pb-5.75 bg-bg-submitted border-b border-border-primary flex justify-between'>
               <div className='flex flex-col gap-1'>
                 <span className='eyebrow-heading text-[11px] text-font-tertiary'>
@@ -252,7 +252,7 @@ export default function OfficerAccountManages() {
       )}
       {showOfficerAccountCreatedReceiptModal && (
         <div className='absolute top-0 inset-0 z-30 w-full min-h-dvh bg-[rgba(19,35,27,0.55)]'>
-          <div className='fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 md:w-1/3 h-140 bg-white flex flex-col rounded-[18px] overflow-hidden'>
+          <div className='fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 md:w-1/2 lg:w-1/3 h-fit bg-white flex flex-col rounded-[18px] overflow-hidden'>
             <div className='px-5.5 pt-6 pb-5 bg-bg-submitted border-b border-border-primary flex justify-between'>
               <div className='flex flex-col gap-1'>
                 <span className='eyebrow-heading text-[11px] text-font-tertiary'>
@@ -271,7 +271,7 @@ export default function OfficerAccountManages() {
                 </button>
               </div>
             </div>
-            <div className='px-5.5 py-3 flex flex-col gap-3 overflow-y-auto scrollbar-thin'>
+            <div className='h-70 md:h-90 lg:h-100 px-5.5 py-3 flex flex-col gap-3 overflow-y-auto scrollbar-thin'>
               <p className='font-publicSans font-normal text-[13px] text-font-secondary'>
                 Share these sign-in details with the officer. The password is
                 shown only once.
