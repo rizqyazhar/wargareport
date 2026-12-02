@@ -4,8 +4,6 @@ import { useNavigate } from "react-router";
 export default function NoRoutePage() {
   const userLoggedIn = useSelector((state) => state.userLogin.loggedIn);
 
-  console.log(userLoggedIn.role);
-
   const navigate = useNavigate();
 
   const handleClick = () => {
